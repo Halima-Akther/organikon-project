@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Reviews - Organikaon</title>
+    <link rel="icon" href="img/icon.png">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/pages/reviews.css">
+    <link rel="stylesheet" href="css/responsive-reviews.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#4CAF50',
+                        'primary-dark': '#2E7D32',
+                        'accent': '#FFC107'
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-in-out',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'bounce-in': 'bounceIn 0.6s ease-out',
+                        'scale-in': 'scaleIn 0.5s ease-out'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        },
+                        bounceIn: {
+                            '0%': { transform: 'scale(0.3)', opacity: '0' },
+                            '50%': { transform: 'scale(1.05)' },
+                            '70%': { transform: 'scale(0.9)' },
+                            '100%': { transform: 'scale(1)', opacity: '1' }
+                        },
+                        scaleIn: {
+                            '0%': { transform: 'scale(0)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Scroll progress bar style */
+        #progressBar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background-color: #facc15;
+            /* accent */
+            width: 0%;
+            z-index: 9999;
+            transition: width 0.2s ease;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-close" onclick="toggleSearch()">&times;</div>
+        <form class="search-form">
+            <input type="text" placeholder="Search products..." id="searchInput">
+            <button type="submit"><i class="fas fa-search"></i></button>
+        </form>
+    </div>
+
+    <div id="progressBar"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1><a href="index.html">Organikaon</a></h1>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Shop</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="reviews.html" class="active">Reviews</a></li>
+                </ul>
+            </nav>
+            <div class="nav-icons">
+                <a href="#" id="search-icon"><i class="fas fa-search"></i></a>
+                <a href="cart.html"><i class="fas fa-shopping-cart"></i><span id="cart-count">0</span></a>
+                <a href="login.html" id="user-icon"><i class="fas fa-user"></i></a>
+                <div class="menu-toggle" id="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-primary via-primary-dark to-green-800 text-white py-20 animate-fade-in">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <h1 class="text-5xl md:text-6xl font-bold mb-6 animate-slide-up">Customer Reviews</h1>
+            <p class="text-xl md:text-2xl opacity-90 mb-8 animate-slide-up" style="animation-delay: 0.2s">See what our customers are saying about our organic products</p>
+            <div class="flex justify-center items-center gap-4 animate-bounce-in" style="animation-delay: 0.4s">
+                <div class="flex text-yellow-400 text-2xl hero-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <span class="text-lg font-semibold"><span id="stats-average-hero">4.8</span>/5 Average Rating</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="bg-white py-16 animate-fade-in">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="text-center group hover:scale-105 transition-transform duration-300">
+                    <div class="bg-gradient-to-br from-primary to-primary-dark w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:shadow-lg transition-shadow">
+                        <i class="fas fa-users text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-primary mb-2"><span id="stats-total">0</span>+</h3>
+                    <p class="text-gray-600">Happy Customers</p>
+                </div>
+                <div class="text-center group hover:scale-105 transition-transform duration-300">
+                    <div class="bg-gradient-to-br from-accent to-yellow-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:shadow-lg transition-shadow">
+                        <i class="fas fa-star text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-accent mb-2"><span id="stats-average">0.0</span></h3>
+                    <p class="text-gray-600">Average Rating</p>
+                </div>
+                <div class="text-center group hover:scale-105 transition-transform duration-300">
+                    <div class="bg-gradient-to-br from-green-500 to-green-700 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:shadow-lg transition-shadow">
+                        <i class="fas fa-leaf text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-green-600 mb-2">100%</h3>
+                    <p class="text-gray-600">Natural Products</p>
+                </div>
+                <div class="text-center group hover:scale-105 transition-transform duration-300">
+                    <div class="bg-gradient-to-br from-blue-500 to-blue-700 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:shadow-lg transition-shadow">
+                        <i class="fas fa-shipping-fast text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-blue-600 mb-2">24h</h3>
+                    <p class="text-gray-600">Fast Delivery</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="bg-gray-50 py-8 animate-slide-up">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                    <div class="flex flex-col md:flex-row md:items-center gap-4">
+                        <label for="filterStars" class="text-lg font-semibold text-gray-700">Filter by rating:</label>
+                        <select id="filterStars" class="px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all duration-300 bg-white">
+                            <option value="all">All Ratings</option>
+                            <option value="5">⭐⭐⭐⭐⭐ 5 Stars</option>
+                            <option value="4">⭐⭐⭐⭐ 4+ Stars</option>
+                            <option value="3">⭐⭐⭐ 3+ Stars</option>
+                        </select>
+                    </div>
+                    <div class="relative">
+                        <input type="text" id="searchInput" placeholder="Search reviews or reviewers..." class="pl-12 pr-4 py-3 border-2 border-gray-200 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all duration-300 w-full md:w-80" aria-label="Search reviews or reviewers">
+                        <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="py-16 bg-gradient-to-b from-gray-50 to-white flex items-center justify-center">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12 animate-slide-up">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">What Our Customers Say</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Real reviews from real customers who love our organic products</p>
+            </div>
+
+            <div id="reviewsGrid" class="grid grid-cols-3 md:grid-cols-2 lg:grid-cols-6 gap-8 flex items-center justify-center">
+                <!-- Sample Reviews (Will be replaced by JS when Firebase data loads) -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:shadow-xl hover:-translate-y-1" data-aos="fade-up" data-aos-delay="0">
+                    <div class="p-8">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center space-x-4">
+                                <img src="https://i.pravatar.cc/150?img=32" alt="Sophia Williams" class="w-12 h-12 rounded-full object-cover border-2 border-primary/20">
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Sophia Williams</h4>
+                                    <p class="text-sm text-gray-500 mb-1">
+                                        <i class="fas fa-map-marker-alt mr-1"></i>
+                                        Verified Customer
+                                    </p>
+                                    <p class="text-xs text-gray-400">
+                                        <i class="fas fa-calendar mr-1"></i>
+                                        July 28, 2025
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1 bg-gradient-to-r from-yellow-400 to-yellow-500 px-3 py-1 rounded-full">
+                                <span class="text-white font-bold text-sm">5.0</span>
+                                <i class="fas fa-star text-white text-xs"></i>
+                            </div>
+                        </div>
+                        <blockquote class="text-gray-700 text-lg leading-relaxed mb-6 italic relative">
+                            <i class="fas fa-quote-left text-primary/30 text-2xl absolute -top-2 -left-2"></i>
+                            <span class="relative z-10">The Aloe Vera & Vitamin E Face Serum has completely transformed my skincare routine! My skin feels so hydrated and the fine lines around my eyes are noticeably reduced. I've been using it for just 3 weeks and already seeing amazing results!</span>
+                            <i class="fas fa-quote-right text-primary/30 text-2xl absolute -bottom-2 -right-2"></i>
+                        </blockquote>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-1">
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm text-gray-500">
+                                <i class="fas fa-thumbs-up"></i>
+                                <span>Helpful</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-r from-primary/5 to-primary/10 px-8 py-4 border-t border-gray-100">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600">Verified Purchase</span>
+                            <div class="flex items-center gap-4 text-gray-500">
+                                <button class="hover:text-primary transition-colors">
+                                    <i class="fas fa-heart mr-1"></i>
+                                    <span class="hidden sm:inline">Like</span>
+                                </button>
+                                <button class="hover:text-primary transition-colors">
+                                    <i class="fas fa-reply mr-1"></i>
+                                    <span class="hidden sm:inline">Reply</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:shadow-xl hover:-translate-y-1" data-aos="fade-up" data-aos-delay="100">
+                    <div class="p-8">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center space-x-4">
+                                <img src="https://i.pravatar.cc/150?img=12" alt="Michael Thompson" class="w-12 h-12 rounded-full object-cover border-2 border-primary/20">
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Michael Thompson</h4>
+                                    <p class="text-sm text-gray-500 mb-1">
+                                        <i class="fas fa-map-marker-alt mr-1"></i>
+                                        Verified Customer
+                                    </p>
+                                    <p class="text-xs text-gray-400">
+                                        <i class="fas fa-calendar mr-1"></i>
+                                        July 15, 2025
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1 bg-gradient-to-r from-yellow-400 to-yellow-500 px-3 py-1 rounded-full">
+                                <span class="text-white font-bold text-sm">4.0</span>
+                                <i class="fas fa-star text-white text-xs"></i>
+                            </div>
+                        </div>
+                        <blockquote class="text-gray-700 text-lg leading-relaxed mb-6 italic relative">
+                            <i class="fas fa-quote-left text-primary/30 text-2xl absolute -top-2 -left-2"></i>
+                            <span class="relative z-10">I've been using the Turmeric & Honey Face Wash for a month now, and I'm quite impressed. It gently cleanses without drying my skin. The only reason I'm giving 4 stars instead of 5 is the scent is a bit strong for my preference, but the results speak for themselves!</span>
+                            <i class="fas fa-quote-right text-primary/30 text-2xl absolute -bottom-2 -right-2"></i>
+                        </blockquote>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-1">
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="far fa-star text-yellow-400"></i>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm text-gray-500">
+                                <i class="fas fa-thumbs-up"></i>
+                                <span>Helpful</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-r from-primary/5 to-primary/10 px-8 py-4 border-t border-gray-100">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600">Verified Purchase</span>
+                            <div class="flex items-center gap-4 text-gray-500">
+                                <button class="hover:text-primary transition-colors">
+                                    <i class="fas fa-heart mr-1"></i>
+                                    <span class="hidden sm:inline">Like</span>
+                                </button>
+                                <button class="hover:text-primary transition-colors">
+                                    <i class="fas fa-reply mr-1"></i>
+                                    <span class="hidden sm:inline">Reply</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:shadow-xl hover:-translate-y-1" data-aos="fade-up" data-aos-delay="200">
+                    <div class="p-8">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center space-x-4">
+                                <img src="https://i.pravatar.cc/150?img=25" alt="Aisha Khan" class="w-12 h-12 rounded-full object-cover border-2 border-primary/20">
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Aisha Khan</h4>
+                                    <p class="text-sm text-gray-500 mb-1">
+                                        <i class="fas fa-map-marker-alt mr-1"></i>
+                                        Verified Customer
+                                    </p>
+                                    <p class="text-xs text-gray-400">
+                                        <i class="fas fa-calendar mr-1"></i>
+                                        July 22, 2025
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1 bg-gradient-to-r from-yellow-400 to-yellow-500 px-3 py-1 rounded-full">
+                                <span class="text-white font-bold text-sm">5.0</span>
+                                <i class="fas fa-star text-white text-xs"></i>
+                            </div>
+                        </div>
+                        <blockquote class="text-gray-700 text-lg leading-relaxed mb-6 italic relative">
+                            <i class="fas fa-quote-left text-primary/30 text-2xl absolute -top-2 -left-2"></i>
+                            <span class="relative z-10">The Tea Tree & Neem Anti-Acne Gel is a miracle worker! I've struggled with breakouts for years and tried countless products. This is the first one that actually delivered results without harsh side effects. My skin is clearer than it's been in years!</span>
+                            <i class="fas fa-quote-right text-primary/30 text-2xl absolute -bottom-2 -right-2"></i>
+                        </blockquote>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-1">
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm text-gray-500">
+                                <i class="fas fa-thumbs-up"></i>
+                                <span>Helpful</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-r from-primary/5 to-primary/10 px-8 py-4 border-t border-gray-100">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600">Verified Purchase</span>
+                            <div class="flex items-center gap-4 text-gray-500">
+                                <button class="hover:text-primary transition-colors">
+                                    <i class="fas fa-heart mr-1"></i>
+                                    <span class="hidden sm:inline">Like</span>
+                                </button>
+                                <button class="hover:text-primary transition-colors">
+                                    <i class="fas fa-reply mr-1"></i>
+                                    <span class="hidden sm:inline">Reply</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:shadow-xl hover:-translate-y-1" data-aos="fade-up" data-aos-delay="300">
+                    <div class="p-8">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center space-x-4">
+                                <img src="https://i.pravatar.cc/150?img=68" alt="David Rodriguez" class="w-12 h-12 rounded-full object-cover border-2 border-primary/20">
+                                <div>
+                                    <h4 class="font-bold text-gray-800">David Rodriguez</h4>
+                                    <p class="text-sm text-gray-500 mb-1">
+                                        <i class="fas fa-map-marker-alt mr-1"></i>
+                                        Verified Customer
+                                    </p>
+                                    <p class="text-xs text-gray-400">
+                                        <i class="fas fa-calendar mr-1"></i>
+                                        July 10, 2025
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1 bg-gradient-to-r from-yellow-400 to-yellow-500 px-3 py-1 rounded-full">
+                                <span class="text-white font-bold text-sm">3.0</span>
+                                <i class="fas fa-star text-white text-xs"></i>
+                            </div>
+                        </div>
+                        <blockquote class="text-gray-700 text-lg leading-relaxed mb-6 italic relative">
+                            <i class="fas fa-quote-left text-primary/30 text-2xl absolute -top-2 -left-2"></i>
+                            <span class="relative z-10">The Sandalwood & Saffron Body Lotion has a wonderful fragrance and absorbs quickly into the skin. It does provide decent hydration, but I was expecting it to last longer throughout the day. By evening, my skin feels like it needs reapplication. The ingredients are high quality though.</span>
+                            <i class="fas fa-quote-right text-primary/30 text-2xl absolute -bottom-2 -right-2"></i>
+                        </blockquote>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-1">
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="far fa-star text-yellow-400"></i>
+                                <i class="far fa-star text-yellow-400"></i>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm text-gray-500">
+                                <i class="fas fa-thumbs-up"></i>
+                                <span>Helpful</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-r from-primary/5 to-primary/10 px-8 py-4 border-t border-gray-100">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600">Customer Review</span>
+                            <div class="flex items-center gap-4 text-gray-500">
+                                <button class="hover:text-primary transition-colors">
+                                    <i class="fas fa-heart mr-1"></i>
+                                    <span class="hidden sm:inline">Like</span>
+                                </button>
+                                <button class="hover:text-primary transition-colors">
+                                    <i class="fas fa-reply mr-1"></i>
+                                    <span class="hidden sm:inline">Reply</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:shadow-xl hover:-translate-y-1" data-aos="fade-up" data-aos-delay="400">
+                    <div class="p-8">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center space-x-4">
+                                <img src="https://i.pravatar.cc/150?img=48" alt="Emma Wilson" class="w-12 h-12 rounded-full object-cover border-2 border-primary/20">
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Emma Wilson</h4>
+                                    <p class="text-sm text-gray-500 mb-1">
+                                        <i class="fas fa-map-marker-alt mr-1"></i>
+                                        Verified Customer
+                                    </p>
+                                    <p class="text-xs text-gray-400">
+                                        <i class="fas fa-calendar mr-1"></i>
+                                        July 18, 2025
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1 bg-gradient-to-r from-yellow-400 to-yellow-500 px-3 py-1 rounded-full">
+                                <span class="text-white font-bold text-sm">5.0</span>
+                                <i class="fas fa-star text-white text-xs"></i>
+                            </div>
+                        </div>
+                        <blockquote class="text-gray-700 text-lg leading-relaxed mb-6 italic relative">
+                            <i class="fas fa-quote-left text-primary/30 text-2xl absolute -top-2 -left-2"></i>
+                            <span class="relative z-10">I received the Ayurvedic Hair Care Bundle as a gift and I'm obsessed! The Amla & Bhringraj Hair Oil has made my hair so much stronger, and the Hibiscus & Fenugreek Shampoo leaves it feeling clean but not stripped. Even my hairdresser commented on how healthy my hair looks now!</span>
+                            <i class="fas fa-quote-right text-primary/30 text-2xl absolute -bottom-2 -right-2"></i>
+                        </blockquote>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-1">
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm text-gray-500">
+                                <i class="fas fa-thumbs-up"></i>
+                                <span>Helpful</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-r from-primary/5 to-primary/10 px-8 py-4 border-t border-gray-100">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600">Verified Purchase</span>
+                            <div class="flex items-center gap-4 text-gray-500">
+                                <button class="hover:text-primary transition-colors">
+                                    <i class="fas fa-heart mr-1"></i>
+                                    <span class="hidden sm:inline">Like</span>
+                                </button>
+                                <button class="hover:text-primary transition-colors">
+                                    <i class="fas fa-reply mr-1"></i>
+                                    <span class="hidden sm:inline">Reply</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:shadow-xl hover:-translate-y-1" data-aos="fade-up" data-aos-delay="500">
+                    <div class="p-8">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center space-x-4">
+                                <img src="https://i.pravatar.cc/150?img=53" alt="James Chen" class="w-12 h-12 rounded-full object-cover border-2 border-primary/20">
+                                <div>
+                                    <h4 class="font-bold text-gray-800">James Chen</h4>
+                                    <p class="text-sm text-gray-500 mb-1">
+                                        <i class="fas fa-map-marker-alt mr-1"></i>
+                                        Verified Customer
+                                    </p>
+                                    <p class="text-xs text-gray-400">
+                                        <i class="fas fa-calendar mr-1"></i>
+                                        July 5, 2025
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1 bg-gradient-to-r from-yellow-400 to-yellow-500 px-3 py-1 rounded-full">
+                                <span class="text-white font-bold text-sm">4.0</span>
+                                <i class="fas fa-star text-white text-xs"></i>
+                            </div>
+                        </div>
+                        <blockquote class="text-gray-700 text-lg leading-relaxed mb-6 italic relative">
+                            <i class="fas fa-quote-left text-primary/30 text-2xl absolute -top-2 -left-2"></i>
+                            <span class="relative z-10">As someone with sensitive skin, I was hesitant to try yet another face wash, but the Rose & Aloe Gentle Cleanser has been perfect for my skin type. It doesn't cause any irritation and removes makeup effectively. The packaging is eco-friendly too, which I really appreciate. Would definitely recommend!</span>
+                            <i class="fas fa-quote-right text-primary/30 text-2xl absolute -bottom-2 -right-2"></i>
+                        </blockquote>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-1">
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="far fa-star text-yellow-400"></i>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm text-gray-500">
+                                <i class="fas fa-thumbs-up"></i>
+                                <span>Helpful</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-r from-primary/5 to-primary/10 px-8 py-4 border-t border-gray-100">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600">Verified Purchase</span>
+                            <div class="flex items-center gap-4 text-gray-500">
+                                <button class="hover:text-primary transition-colors">
+                                    <i class="fas fa-heart mr-1"></i>
+                                    <span class="hidden sm:inline">Like</span>
+                                </button>
+                                <button class="hover:text-primary transition-colors">
+                                    <i class="fas fa-reply mr-1"></i>
+                                    <span class="hidden sm:inline">Reply</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- End of Sample Reviews -->
+            </div>
+
+            <div class="flex justify-center mt-12">
+                <button id="loadMoreBtn" class="bg-gradient-to-r from-primary to-primary-dark text-white px-8 py-4 rounded-full font-semibold text-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 hidden">
+                    <i class="fas fa-plus mr-2"></i>
+                    Load More Reviews
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="bg-gradient-to-r from-primary via-primary-dark to-green-800 text-white py-16 animate-fade-in">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Ready to Join Our Happy Customers?</h2>
+            <p class="text-xl mb-8 opacity-90">Experience the natural difference with our organic skincare products</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="products.html" class="bg-white text-primary px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transform hover:scale-105 transition-all duration-300 shadow-lg">
+                    <i class="fas fa-shopping-bag mr-2"></i>
+                    Shop Now
+                </a>
+                <a href="contact.html" class="border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-primary transform hover:scale-105 transition-all duration-300">
+                    <i class="fas fa-envelope mr-2"></i>
+                    Contact Us
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Back to Top Button -->
+    <button id="backToTopBtn" class="fixed bottom-8 right-8 bg-gradient-to-r from-primary to-primary-dark text-white p-4 rounded-full shadow-lg hover:shadow-xl transform hover:scale-110 transition-all duration-300 hidden z-50" aria-label="Back to top">
+        <i class="fas fa-arrow-up text-xl"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <p class="text-lg">&copy; 2025 Organikaon. All rights reserved. Made with ❤️ for natural beauty.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="js/app.js"></script>
+    
+    <!-- Firebase config and initialization -->
+    <script>
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBDm_D0yxpt3xHYo8GrB_NVVdT-J6K7ZlM",
+            authDomain: "organikaon-ecommerce.firebaseapp.com",
+            projectId: "organikaon-ecommerce",
+            storageBucket: "organikaon-ecommerce.appspot.com",
+            messagingSenderId: "987654321",
+            appId: "1:987654321:web:1234567890abcdef"
+        };
+        
+        // Initialize Firebase
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        const db = firebase.firestore();
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Initialize variables
+            let allReviews = [];
+            let filteredReviews = [];
+            let isLoading = true;
+            let reviewsToShow = 6;
+            const reviewsGrid = document.getElementById('reviewsGrid');
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            const filterStars = document.getElementById('filterStars');
+            const searchInput = document.getElementById('searchInput');
+            const backToTopBtn = document.getElementById('backToTopBtn');
+            const statsTotal = document.querySelector('#stats-total');
+            const statsAverage = document.querySelector('#stats-average');
+
+            // Show loading state
+            reviewsGrid.innerHTML = `
+                <div class="col-span-full text-center py-12">
+                    <i class="fas fa-spinner fa-spin text-4xl text-primary mb-4"></i>
+                    <h3 class="text-xl font-semibold text-gray-700 mb-2">Loading reviews...</h3>
+                    <p class="text-gray-500">Please wait while we fetch the latest reviews</p>
+                </div>
+            `;
+
+            // Load all reviews from Firebase
+            loadReviewsFromFirebase();
+
+            // Function to load reviews from Firebase
+            function loadReviewsFromFirebase() {
+                // Check if Firebase is initialized
+                if (!firebase || !firebase.firestore) {
+                    console.error('Firebase is not initialized properly');
+                    showError('Could not connect to the database. Please try again later.');
+                    return;
+                }
+
+                const db = firebase.firestore();
+                
+                db.collection('reviews')
+                    .orderBy('createdAt', 'desc')
+                    .get()
+                    .then((snapshot) => {
+                        allReviews = snapshot.docs.map(doc => {
+                            const data = doc.data();
+                            // Format date
+                            let date = new Date();
+                            if (data.createdAt && typeof data.createdAt.toDate === 'function') {
+                                date = data.createdAt.toDate();
+                            }
+                            const formattedDate = date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+                            
+                            // Generate avatar URL
+                            const avatarId = Math.floor(Math.random() * 70) + 1;
+                            const avatar = `https://i.pravatar.cc/150?img=${avatarId}`;
+                            
+                            return {
+                                id: doc.id,
+                                name: data.name || 'Anonymous',
+                                email: data.email || '',
+                                location: data.location || 'Verified Customer',
+                                rating: data.rating || 5,
+                                text: data.content || '',
+                                productId: data.productId || 0,
+                                date: formattedDate,
+                                verifiedPurchase: data.verifiedPurchase || false,
+                                avatar: avatar
+                            };
+                        });
+
+                        isLoading = false;
+                        updateStats();
+                        applyFilters();
+                    })
+                    .catch((error) => {
+                        console.error('Error loading reviews:', error);
+                        showError('Error loading reviews. Please try again later.');
+                    });
+            }
+
+            // Update stats based on reviews
+            function updateStats() {
+                if (allReviews.length > 0) {
+                    // Calculate average rating
+                    const totalRating = allReviews.reduce((sum, review) => sum + review.rating, 0);
+                    const avgRating = (totalRating / allReviews.length).toFixed(1);
+                    
+                    // Update stats UI
+                    if (statsTotal) statsTotal.textContent = allReviews.length;
+                    if (statsAverage) statsAverage.textContent = avgRating;
+                    
+                    // Update hero section stats as well
+                    const heroAverage = document.getElementById('stats-average-hero');
+                    if (heroAverage) heroAverage.textContent = avgRating;
+                    
+                    // Update star rating in hero section to match average
+                    updateStarRating(avgRating);
+                }
+            }
+            
+            // Update star rating display in hero section
+            function updateStarRating(avgRating) {
+                const fullStars = Math.floor(avgRating);
+                const hasHalfStar = avgRating % 1 >= 0.5;
+                const starContainer = document.querySelector('.hero-stars') || document.querySelector('.flex.text-yellow-400.text-2xl');
+                
+                if (starContainer) {
+                    starContainer.innerHTML = '';
+                    
+                    // Add full stars
+                    for (let i = 0; i < fullStars; i++) {
+                        starContainer.innerHTML += '<i class="fas fa-star"></i>';
+                    }
+                    
+                    // Add half star if needed
+                    if (hasHalfStar) {
+                        starContainer.innerHTML += '<i class="fas fa-star-half-alt"></i>';
+                    }
+                    
+                    // Add empty stars
+                    const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+                    for (let i = 0; i < emptyStars; i++) {
+                        starContainer.innerHTML += '<i class="far fa-star"></i>';
+                    }
+                }
+            }
+
+            // Apply filters and search
+            function applyFilters() {
+                const searchTerm = searchInput.value.toLowerCase();
+                const ratingFilter = filterStars.value;
+
+                filteredReviews = allReviews.filter(review => {
+                    // Name and content search
+                    const nameMatch = review.name.toLowerCase().includes(searchTerm);
+                    const textMatch = review.text.toLowerCase().includes(searchTerm);
+                    const searchMatch = nameMatch || textMatch;
+                    
+                    // Rating filter
+                    let ratingMatch = true;
+                    if (ratingFilter !== 'all') {
+                        const minRating = parseInt(ratingFilter);
+                        ratingMatch = review.rating >= minRating;
+                    }
+                    
+                    return searchMatch && ratingMatch;
+                });
+
+                renderReviews();
+            }
+
+            // Create star rating display
+            function createStars(rating) {
+                let starsHTML = '';
+                for (let i = 1; i <= 5; i++) {
+                    if (i <= rating) {
+                        starsHTML += '<i class="fas fa-star text-yellow-400"></i>';
+                    } else {
+                        starsHTML += '<i class="far fa-star text-yellow-400"></i>';
+                    }
+                }
+                return starsHTML;
+            }
+
+            // Render the filtered reviews
+            function renderReviews() {
+                reviewsGrid.innerHTML = '';
+
+                if (filteredReviews.length === 0) {
+                    reviewsGrid.innerHTML = `
+                        <div class="col-span-full text-center py-12">
+                            <i class="fas fa-filter text-4xl text-gray-300 mb-4"></i>
+                            <h3 class="text-xl font-semibold text-gray-700 mb-2">No reviews match your filter</h3>
+                            <p class="text-gray-500">Try adjusting your search or filter criteria</p>
+                        </div>
+                    `;
+                    loadMoreBtn.classList.add('hidden');
+                    return;
+                }
+
+                // Display reviews up to the limit
+                const displayReviews = filteredReviews.slice(0, reviewsToShow);
+
+                // Toggle load more button visibility
+                if (reviewsToShow >= filteredReviews.length) {
+                    loadMoreBtn.classList.add('hidden');
+                } else {
+                    loadMoreBtn.classList.remove('hidden');
+                }
+
+                // Create review cards
+                displayReviews.forEach((review, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:shadow-xl hover:-translate-y-1';
+                    card.setAttribute('data-aos', 'fade-up');
+                    card.setAttribute('data-aos-delay', `${index * 100}`);
+                    card.innerHTML = `
+                    <div class="p-8">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center space-x-4">
+                                <img src="${review.avatar}" alt="${review.name}" class="w-12 h-12 rounded-full object-cover border-2 border-primary/20">
+                                <div>
+                                    <h4 class="font-bold text-gray-800">${review.name}</h4>
+                                    <p class="text-sm text-gray-500 mb-1">
+                                        <i class="fas fa-map-marker-alt mr-1"></i>
+                                        ${review.location}
+                                    </p>
+                                    <p class="text-xs text-gray-400">
+                                        <i class="fas fa-calendar mr-1"></i>
+                                        ${review.date}
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1 bg-gradient-to-r from-yellow-400 to-yellow-500 px-3 py-1 rounded-full">
+                                <span class="text-white font-bold text-sm">${review.rating}.0</span>
+                                <i class="fas fa-star text-white text-xs"></i>
+                            </div>
+                        </div>
+                        <blockquote class="text-gray-700 text-lg leading-relaxed mb-6 italic relative">
+                            <i class="fas fa-quote-left text-primary/30 text-2xl absolute -top-2 -left-2"></i>
+                            <span class="relative z-10">${review.text}</span>
+                            <i class="fas fa-quote-right text-primary/30 text-2xl absolute -bottom-2 -right-2"></i>
+                        </blockquote>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-1">
+                                ${createStars(review.rating)}
+                            </div>
+                            <div class="flex items-center gap-2 text-sm text-gray-500">
+                                <i class="fas fa-thumbs-up"></i>
+                                <span>Helpful</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-r from-primary/5 to-primary/10 px-8 py-4 border-t border-gray-100">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600">${review.verifiedPurchase ? 'Verified Purchase' : 'Customer Review'}</span>
+                            <div class="flex items-center gap-4 text-gray-500">
+                                <button class="hover:text-primary transition-colors">
+                                    <i class="fas fa-heart mr-1"></i>
+                                    <span class="hidden sm:inline">Like</span>
+                                </button>
+                                <button class="hover:text-primary transition-colors">
+                                    <i class="fas fa-reply mr-1"></i>
+                                    <span class="hidden sm:inline">Reply</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                reviewsGrid.appendChild(card);
+                });
+
+                // Refresh AOS animations
+                AOS.refresh();
+            }
+
+            // Show error message
+            function showError(message) {
+                isLoading = false;
+                reviewsGrid.innerHTML = `
+                    <div id="reviewsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Sample Reviews (Will be replaced by JS when Firebase data loads) -->
+                        <div class="bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:shadow-xl hover:-translate-y-1" data-aos="fade-up" data-aos-delay="0">
+                            <div class="p-8">
+                                <div class="flex items-center justify-between mb-6">
+                                    <div class="flex items-center space-x-4">
+                                        <img src="https://i.pravatar.cc/150?img=32" alt="Sophia Williams" class="w-12 h-12 rounded-full object-cover border-2 border-primary/20">
+                                        <div>
+                                            <h4 class="font-bold text-gray-800">Sophia Williams</h4>
+                                            <p class="text-sm text-gray-500 mb-1">
+                                                <i class="fas fa-map-marker-alt mr-1"></i>
+                                                Verified Customer
+                                            </p>
+                                            <p class="text-xs text-gray-400">
+                                                <i class="fas fa-calendar mr-1"></i>
+                                                July 28, 2025
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-1 bg-gradient-to-r from-yellow-400 to-yellow-500 px-3 py-1 rounded-full">
+                                        <span class="text-white font-bold text-sm">5.0</span>
+                                        <i class="fas fa-star text-white text-xs"></i>
+                                    </div>
+                                </div>
+                                <blockquote class="text-gray-700 text-lg leading-relaxed mb-6 italic relative">
+                                    <i class="fas fa-quote-left text-primary/30 text-2xl absolute -top-2 -left-2"></i>
+                                    <span class="relative z-10">The Aloe Vera & Vitamin E Face Serum has completely transformed my skincare routine! My skin feels so hydrated and the fine lines around my eyes are noticeably reduced. I've been using it for just 3 weeks and already seeing amazing results!</span>
+                                    <i class="fas fa-quote-right text-primary/30 text-2xl absolute -bottom-2 -right-2"></i>
+                                </blockquote>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-1">
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-sm text-gray-500">
+                                        <i class="fas fa-thumbs-up"></i>
+                                        <span>Helpful</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-gradient-to-r from-primary/5 to-primary/10 px-8 py-4 border-t border-gray-100">
+                                <div class="flex items-center justify-between text-sm">
+                                    <span class="text-gray-600">Verified Purchase</span>
+                                    <div class="flex items-center gap-4 text-gray-500">
+                                        <button class="hover:text-primary transition-colors">
+                                            <i class="fas fa-heart mr-1"></i>
+                                            <span class="hidden sm:inline">Like</span>
+                                        </button>
+                                        <button class="hover:text-primary transition-colors">
+                                            <i class="fas fa-reply mr-1"></i>
+                                            <span class="hidden sm:inline">Reply</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:shadow-xl hover:-translate-y-1" data-aos="fade-up" data-aos-delay="100">
+                            <div class="p-8">
+                                <div class="flex items-center justify-between mb-6">
+                                    <div class="flex items-center space-x-4">
+                                        <img src="https://i.pravatar.cc/150?img=12" alt="Michael Thompson" class="w-12 h-12 rounded-full object-cover border-2 border-primary/20">
+                                        <div>
+                                            <h4 class="font-bold text-gray-800">Michael Thompson</h4>
+                                            <p class="text-sm text-gray-500 mb-1">
+                                                <i class="fas fa-map-marker-alt mr-1"></i>
+                                                Verified Customer
+                                            </p>
+                                            <p class="text-xs text-gray-400">
+                                                <i class="fas fa-calendar mr-1"></i>
+                                                July 15, 2025
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-1 bg-gradient-to-r from-yellow-400 to-yellow-500 px-3 py-1 rounded-full">
+                                        <span class="text-white font-bold text-sm">4.0</span>
+                                        <i class="fas fa-star text-white text-xs"></i>
+                                    </div>
+                                </div>
+                                <blockquote class="text-gray-700 text-lg leading-relaxed mb-6 italic relative">
+                                    <i class="fas fa-quote-left text-primary/30 text-2xl absolute -top-2 -left-2"></i>
+                                    <span class="relative z-10">I've been using the Turmeric & Honey Face Wash for a month now, and I'm quite impressed. It gently cleanses without drying my skin. The only reason I'm giving 4 stars instead of 5 is the scent is a bit strong for my preference, but the results speak for themselves!</span>
+                                    <i class="fas fa-quote-right text-primary/30 text-2xl absolute -bottom-2 -right-2"></i>
+                                </blockquote>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-1">
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <i class="far fa-star text-yellow-400"></i>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-sm text-gray-500">
+                                        <i class="fas fa-thumbs-up"></i>
+                                        <span>Helpful</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-gradient-to-r from-primary/5 to-primary/10 px-8 py-4 border-t border-gray-100">
+                                <div class="flex items-center justify-between text-sm">
+                                    <span class="text-gray-600">Verified Purchase</span>
+                                    <div class="flex items-center gap-4 text-gray-500">
+                                        <button class="hover:text-primary transition-colors">
+                                            <i class="fas fa-heart mr-1"></i>
+                                            <span class="hidden sm:inline">Like</span>
+                                        </button>
+                                        <button class="hover:text-primary transition-colors">
+                                            <i class="fas fa-reply mr-1"></i>
+                                            <span class="hidden sm:inline">Reply</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:shadow-xl hover:-translate-y-1" data-aos="fade-up" data-aos-delay="200">
+                            <div class="p-8">
+                                <div class="flex items-center justify-between mb-6">
+                                    <div class="flex items-center space-x-4">
+                                        <img src="https://i.pravatar.cc/150?img=25" alt="Aisha Khan" class="w-12 h-12 rounded-full object-cover border-2 border-primary/20">
+                                        <div>
+                                            <h4 class="font-bold text-gray-800">Aisha Khan</h4>
+                                            <p class="text-sm text-gray-500 mb-1">
+                                                <i class="fas fa-map-marker-alt mr-1"></i>
+                                                Verified Customer
+                                            </p>
+                                            <p class="text-xs text-gray-400">
+                                                <i class="fas fa-calendar mr-1"></i>
+                                                July 22, 2025
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-1 bg-gradient-to-r from-yellow-400 to-yellow-500 px-3 py-1 rounded-full">
+                                        <span class="text-white font-bold text-sm">5.0</span>
+                                        <i class="fas fa-star text-white text-xs"></i>
+                                    </div>
+                                </div>
+                                <blockquote class="text-gray-700 text-lg leading-relaxed mb-6 italic relative">
+                                    <i class="fas fa-quote-left text-primary/30 text-2xl absolute -top-2 -left-2"></i>
+                                    <span class="relative z-10">The Tea Tree & Neem Anti-Acne Gel is a miracle worker! I've struggled with breakouts for years and tried countless products. This is the first one that actually delivered results without harsh side effects. My skin is clearer than it's been in years!</span>
+                                    <i class="fas fa-quote-right text-primary/30 text-2xl absolute -bottom-2 -right-2"></i>
+                                </blockquote>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-1">
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-sm text-gray-500">
+                                        <i class="fas fa-thumbs-up"></i>
+                                        <span>Helpful</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-gradient-to-r from-primary/5 to-primary/10 px-8 py-4 border-t border-gray-100">
+                                <div class="flex items-center justify-between text-sm">
+                                    <span class="text-gray-600">Verified Purchase</span>
+                                    <div class="flex items-center gap-4 text-gray-500">
+                                        <button class="hover:text-primary transition-colors">
+                                            <i class="fas fa-heart mr-1"></i>
+                                            <span class="hidden sm:inline">Like</span>
+                                        </button>
+                                        <button class="hover:text-primary transition-colors">
+                                            <i class="fas fa-reply mr-1"></i>
+                                            <span class="hidden sm:inline">Reply</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:shadow-xl hover:-translate-y-1" data-aos="fade-up" data-aos-delay="300">
+                            <div class="p-8">
+                                <div class="flex items-center justify-between mb-6">
+                                    <div class="flex items-center space-x-4">
+                                        <img src="https://i.pravatar.cc/150?img=68" alt="David Rodriguez" class="w-12 h-12 rounded-full object-cover border-2 border-primary/20">
+                                        <div>
+                                            <h4 class="font-bold text-gray-800">David Rodriguez</h4>
+                                            <p class="text-sm text-gray-500 mb-1">
+                                                <i class="fas fa-map-marker-alt mr-1"></i>
+                                                Verified Customer
+                                            </p>
+                                            <p class="text-xs text-gray-400">
+                                                <i class="fas fa-calendar mr-1"></i>
+                                                July 10, 2025
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-1 bg-gradient-to-r from-yellow-400 to-yellow-500 px-3 py-1 rounded-full">
+                                        <span class="text-white font-bold text-sm">3.0</span>
+                                        <i class="fas fa-star text-white text-xs"></i>
+                                    </div>
+                                </div>
+                                <blockquote class="text-gray-700 text-lg leading-relaxed mb-6 italic relative">
+                                    <i class="fas fa-quote-left text-primary/30 text-2xl absolute -top-2 -left-2"></i>
+                                    <span class="relative z-10">The Sandalwood & Saffron Body Lotion has a wonderful fragrance and absorbs quickly into the skin. It does provide decent hydration, but I was expecting it to last longer throughout the day. By evening, my skin feels like it needs reapplication. The ingredients are high quality though.</span>
+                                    <i class="fas fa-quote-right text-primary/30 text-2xl absolute -bottom-2 -right-2"></i>
+                                </blockquote>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-1">
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <i class="far fa-star text-yellow-400"></i>
+                                        <i class="far fa-star text-yellow-400"></i>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-sm text-gray-500">
+                                        <i class="fas fa-thumbs-up"></i>
+                                        <span>Helpful</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-gradient-to-r from-primary/5 to-primary/10 px-8 py-4 border-t border-gray-100">
+                                <div class="flex items-center justify-between text-sm">
+                                    <span class="text-gray-600">Customer Review</span>
+                                    <div class="flex items-center gap-4 text-gray-500">
+                                        <button class="hover:text-primary transition-colors">
+                                            <i class="fas fa-heart mr-1"></i>
+                                            <span class="hidden sm:inline">Like</span>
+                                        </button>
+                                        <button class="hover:text-primary transition-colors">
+                                            <i class="fas fa-reply mr-1"></i>
+                                            <span class="hidden sm:inline">Reply</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:shadow-xl hover:-translate-y-1" data-aos="fade-up" data-aos-delay="400">
+                            <div class="p-8">
+                                <div class="flex items-center justify-between mb-6">
+                                    <div class="flex items-center space-x-4">
+                                        <img src="https://i.pravatar.cc/150?img=48" alt="Emma Wilson" class="w-12 h-12 rounded-full object-cover border-2 border-primary/20">
+                                        <div>
+                                            <h4 class="font-bold text-gray-800">Emma Wilson</h4>
+                                            <p class="text-sm text-gray-500 mb-1">
+                                                <i class="fas fa-map-marker-alt mr-1"></i>
+                                                Verified Customer
+                                            </p>
+                                            <p class="text-xs text-gray-400">
+                                                <i class="fas fa-calendar mr-1"></i>
+                                                July 18, 2025
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-1 bg-gradient-to-r from-yellow-400 to-yellow-500 px-3 py-1 rounded-full">
+                                        <span class="text-white font-bold text-sm">5.0</span>
+                                        <i class="fas fa-star text-white text-xs"></i>
+                                    </div>
+                                </div>
+                                <blockquote class="text-gray-700 text-lg leading-relaxed mb-6 italic relative">
+                                    <i class="fas fa-quote-left text-primary/30 text-2xl absolute -top-2 -left-2"></i>
+                                    <span class="relative z-10">I received the Ayurvedic Hair Care Bundle as a gift and I'm obsessed! The Amla & Bhringraj Hair Oil has made my hair so much stronger, and the Hibiscus & Fenugreek Shampoo leaves it feeling clean but not stripped. Even my hairdresser commented on how healthy my hair looks now!</span>
+                                    <i class="fas fa-quote-right text-primary/30 text-2xl absolute -bottom-2 -right-2"></i>
+                                </blockquote>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-1">
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-sm text-gray-500">
+                                        <i class="fas fa-thumbs-up"></i>
+                                        <span>Helpful</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-gradient-to-r from-primary/5 to-primary/10 px-8 py-4 border-t border-gray-100">
+                                <div class="flex items-center justify-between text-sm">
+                                    <span class="text-gray-600">Verified Purchase</span>
+                                    <div class="flex items-center gap-4 text-gray-500">
+                                        <button class="hover:text-primary transition-colors">
+                                            <i class="fas fa-heart mr-1"></i>
+                                            <span class="hidden sm:inline">Like</span>
+                                        </button>
+                                        <button class="hover:text-primary transition-colors">
+                                            <i class="fas fa-reply mr-1"></i>
+                                            <span class="hidden sm:inline">Reply</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:shadow-xl hover:-translate-y-1" data-aos="fade-up" data-aos-delay="500">
+                            <div class="p-8">
+                                <div class="flex items-center justify-between mb-6">
+                                    <div class="flex items-center space-x-4">
+                                        <img src="https://i.pravatar.cc/150?img=53" alt="James Chen" class="w-12 h-12 rounded-full object-cover border-2 border-primary/20">
+                                        <div>
+                                            <h4 class="font-bold text-gray-800">James Chen</h4>
+                                            <p class="text-sm text-gray-500 mb-1">
+                                                <i class="fas fa-map-marker-alt mr-1"></i>
+                                                Verified Customer
+                                            </p>
+                                            <p class="text-xs text-gray-400">
+                                                <i class="fas fa-calendar mr-1"></i>
+                                                July 5, 2025
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-1 bg-gradient-to-r from-yellow-400 to-yellow-500 px-3 py-1 rounded-full">
+                                        <span class="text-white font-bold text-sm">4.0</span>
+                                        <i class="fas fa-star text-white text-xs"></i>
+                                    </div>
+                                </div>
+                                <blockquote class="text-gray-700 text-lg leading-relaxed mb-6 italic relative">
+                                    <i class="fas fa-quote-left text-primary/30 text-2xl absolute -top-2 -left-2"></i>
+                                    <span class="relative z-10">As someone with sensitive skin, I was hesitant to try yet another face wash, but the Rose & Aloe Gentle Cleanser has been perfect for my skin type. It doesn't cause any irritation and removes makeup effectively. The packaging is eco-friendly too, which I really appreciate. Would definitely recommend!</span>
+                                    <i class="fas fa-quote-right text-primary/30 text-2xl absolute -bottom-2 -right-2"></i>
+                                </blockquote>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-1">
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <i class="far fa-star text-yellow-400"></i>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-sm text-gray-500">
+                                        <i class="fas fa-thumbs-up"></i>
+                                        <span>Helpful</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-gradient-to-r from-primary/5 to-primary/10 px-8 py-4 border-t border-gray-100">
+                                <div class="flex items-center justify-between text-sm">
+                                    <span class="text-gray-600">Verified Purchase</span>
+                                    <div class="flex items-center gap-4 text-gray-500">
+                                        <button class="hover:text-primary transition-colors">
+                                            <i class="fas fa-heart mr-1"></i>
+                                            <span class="hidden sm:inline">Like</span>
+                                        </button>
+                                        <button class="hover:text-primary transition-colors">
+                                            <i class="fas fa-reply mr-1"></i>
+                                            <span class="hidden sm:inline">Reply</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- End of Sample Reviews -->
+                    </div>`;
+            }
+
+            // Load more handler
+            loadMoreBtn.addEventListener('click', () => {
+                reviewsToShow += 6;
+                renderReviews();
+            });
+
+            // Filter and Search handlers
+            filterStars.addEventListener('change', () => {
+                reviewsToShow = 6;
+                applyFilters();
+            });
+
+            searchInput.addEventListener('input', () => {
+                reviewsToShow = 6;
+                applyFilters();
+            });
+
+            // Back to top button
+            window.addEventListener('scroll', () => {
+                const scrollY = window.scrollY || document.documentElement.scrollTop;
+                // Show button if scrolled 300px
+                if (scrollY > 300) {
+                    backToTopBtn.classList.remove('hidden');
+                } else {
+                    backToTopBtn.classList.add('hidden');
+                }
+
+                // Scroll progress bar
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const scrolled = (scrollY / docHeight) * 100;
+                document.getElementById('progressBar').style.width = scrolled + '%';
+            });
+
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Dark mode toggle
+            window.toggleDarkMode = function() {
+                const html = document.documentElement;
+                html.classList.toggle('dark');
+                const btn = document.getElementById("darkToggle");
+                btn.innerText = html.classList.contains('dark') ? '☀️ Light' : '🌙 Dark';
+            }
+
+            // Initialize AOS
+            AOS.init();
+        });
+    </script>
+</body>
+
+</html>

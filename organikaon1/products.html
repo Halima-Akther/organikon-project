@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Natural Products - organikaon</title>
+    <link rel="icon" href="img/icon.png">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/pages/products.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#10b981',
+                        'primary-dark': '#059669',
+                        'accent': '#f59e0b',
+                        'accent-dark': '#d97706'
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 1s ease-out',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'bounce-in': 'bounceIn 1s ease-out',
+                        'scale-in': 'scaleIn 0.6s ease-out',
+                        'float': 'float 6s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        bounceIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.3)' },
+                            '50%': { opacity: '1', transform: 'scale(1.05)' },
+                            '70%': { transform: 'scale(0.9)' },
+                            '100%': { transform: 'scale(1)' }
+                        },
+                        scaleIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.8)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <!-- Inline styles removed, using products.css instead -->
+</head>
+
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1><a href="index.html">Organikaon</a></h1>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html" class="active">Shop</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                </ul>
+            </nav>
+            <div class="nav-icons">
+                <a href="#" id="search-icon"><i class="fas fa-search"></i></a>
+                <a href="cart.html"><i class="fas fa-shopping-cart"></i><span id="cart-count">0</span></a>
+                <a href="login.html" id="user-icon"><i class="fas fa-user"></i></a>
+                <div class="menu-toggle" id="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="search-overlay">
+        <div class="search-close" id="search-close">&times;</div>
+        <div class="search-form">
+            <input type="text" placeholder="Search for products..." id="search-input">
+            <button type="submit"><i class="fas fa-search"></i></button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative py-16 bg-gradient-to-br from-primary via-primary-dark to-green-800 text-white overflow-hidden animate-fade-in">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-10 left-10 w-32 h-32 bg-white rounded-full animate-float"></div>
+            <div class="absolute bottom-10 right-10 w-24 h-24 bg-accent rounded-full animate-float" style="animation-delay: 1s"></div>
+            <div class="absolute top-1/2 left-1/3 w-16 h-16 bg-white rounded-full animate-float" style="animation-delay: 2s"></div>
+        </div>
+        
+        <div class="relative max-w-6xl mx-auto px-6 text-center">
+            <div class="inline-flex items-center px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full mb-8 animate-slide-up">
+                <i class="fas fa-shopping-bag text-accent mr-2"></i>
+                <span class="font-semibold">Shop Natural Products</span>
+            </div>
+            
+            <h1 class="text-4xl md:text-5xl font-bold mb-6 animate-slide-up" style="animation-delay: 0.2s">
+                Discover Nature's <span class="text-accent">Best</span>
+            </h1>
+            
+            <p class="text-xl opacity-90 mb-8 max-w-3xl mx-auto animate-slide-up" style="animation-delay: 0.4s">
+                Carefully curated collection of natural and organic products for mindful living
+            </p>
+            
+            <div class="flex justify-center items-center gap-6 animate-bounce-in" style="animation-delay: 0.6s">
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-leaf text-accent"></i>
+                    <span>100% Natural</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-shipping-fast text-accent"></i>
+                    <span>Fast Delivery</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-award text-accent"></i>
+                    <span>Premium Quality</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="py-12 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Sidebar Filters -->
+                <div class="lg:w-1/4">
+                    <div class="bg-white rounded-2xl shadow-lg p-6 sticky top-6 animate-slide-up">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="text-xl font-bold text-gray-800">Filters</h2>
+                            <button id="clear-filters" class="text-primary hover:text-primary-dark text-sm font-medium">
+                                Clear All
+                            </button>
+                        </div>
+                        
+                        <!-- Categories Filter -->
+                        <div class="mb-8">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                                <i class="fas fa-tags text-primary mr-2"></i>
+                                Categories
+                            </h3>
+                            <div class="space-y-2">
+                                <label class="flex items-center p-2 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                                    <input type="radio" name="category" value="all" class="text-primary focus:ring-primary" checked>
+                                    <span class="ml-3 text-gray-700">All Categories</span>
+                                    <span class="ml-auto text-sm text-gray-500">(98)</span>
+                                </label>
+                                <label class="flex items-center p-2 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                                    <input type="radio" name="category" value="acne" class="text-primary focus:ring-primary">
+                                    <span class="ml-3 text-gray-700">Acne Treatment</span>
+                                    <span class="ml-auto text-sm text-gray-500">(12)</span>
+                                </label>
+                                <label class="flex items-center p-2 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                                    <input type="radio" name="category" value="anti-aging" class="text-primary focus:ring-primary">
+                                    <span class="ml-3 text-gray-700">Anti-Aging</span>
+                                    <span class="ml-auto text-sm text-gray-500">(14)</span>
+                                </label>
+                                <label class="flex items-center p-2 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                                    <input type="radio" name="category" value="dry-skin" class="text-primary focus:ring-primary">
+                                    <span class="ml-3 text-gray-700">Dry Skin</span>
+                                    <span class="ml-auto text-sm text-gray-500">(10)</span>
+                                </label>
+                                <label class="flex items-center p-2 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                                    <input type="radio" name="category" value="hair-care" class="text-primary focus:ring-primary">
+                                    <span class="ml-3 text-gray-700">Hair Care</span>
+                                    <span class="ml-auto text-sm text-gray-500">(16)</span>
+                                </label>
+                                <label class="flex items-center p-2 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                                    <input type="radio" name="category" value="oil-control" class="text-primary focus:ring-primary">
+                                    <span class="ml-3 text-gray-700">Oil Control</span>
+                                    <span class="ml-auto text-sm text-gray-500">(8)</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Concerns Filter -->
+                        <div class="mb-8">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                                <i class="fas fa-heartbeat text-primary mr-2"></i>
+                                Shop by Concern
+                            </h3>
+                            <div class="space-y-2">
+                                <label class="flex items-center p-2 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                                    <input type="checkbox" name="concern" value="ACNE" class="text-primary focus:ring-primary">
+                                    <span class="ml-3 text-gray-700">Acne</span>
+                                </label>
+                                <label class="flex items-center p-2 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                                    <input type="checkbox" name="concern" value="ANTI AGING" class="text-primary focus:ring-primary">
+                                    <span class="ml-3 text-gray-700">Anti Aging</span>
+                                </label>
+                                <label class="flex items-center p-2 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                                    <input type="checkbox" name="concern" value="DANDRUFF" class="text-primary focus:ring-primary">
+                                    <span class="ml-3 text-gray-700">Dandruff</span>
+                                </label>
+                                <label class="flex items-center p-2 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                                    <input type="checkbox" name="concern" value="DRY SKIN" class="text-primary focus:ring-primary">
+                                    <span class="ml-3 text-gray-700">Dry Skin</span>
+                                </label>
+                                <label class="flex items-center p-2 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                                    <input type="checkbox" name="concern" value="HAIR FALL" class="text-primary focus:ring-primary">
+                                    <span class="ml-3 text-gray-700">Hair Fall</span>
+                                </label>
+                                <label class="flex items-center p-2 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                                    <input type="checkbox" name="concern" value="HAIR THINNING" class="text-primary focus:ring-primary">
+                                    <span class="ml-3 text-gray-700">Hair Thinning</span>
+                                </label>
+                                <label class="flex items-center p-2 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                                    <input type="checkbox" name="concern" value="OIL CONTROL" class="text-primary focus:ring-primary">
+                                    <span class="ml-3 text-gray-700">Oil Control</span>
+                                </label>
+                                <label class="flex items-center p-2 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                                    <input type="checkbox" name="concern" value="PORE" class="text-primary focus:ring-primary">
+                                    <span class="ml-3 text-gray-700">Pores</span>
+                                </label>
+                                <label class="flex items-center p-2 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                                    <input type="checkbox" name="concern" value="SPOT" class="text-primary focus:ring-primary">
+                                    <span class="ml-3 text-gray-700">Dark Spots</span>
+                                </label>
+                                <label class="flex items-center p-2 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                                    <input type="checkbox" name="concern" value="SUN BURN" class="text-primary focus:ring-primary">
+                                    <span class="ml-3 text-gray-700">Sun Burn</span>
+                                </label>
+                                <label class="flex items-center p-2 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                                    <input type="checkbox" name="concern" value="SENSITIVE SKIN" class="text-primary focus:ring-primary">
+                                    <span class="ml-3 text-gray-700">Sensitive Skin</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Price Range Filter -->
+                        <div class="mb-8">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                                <i class="fas fa-dollar-sign text-primary mr-2"></i>
+                                Price Range
+                            </h3>
+                            <div class="px-2">
+                                <input type="range" id="price-slider" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" min="0" max="500" value="500">
+                                <div class="flex justify-between text-sm text-gray-600 mt-2">
+                                    <span>৳0</span>
+                                    <span id="price-display" class="font-semibold text-primary">৳500+</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Rating Filter -->
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                                <i class="fas fa-star text-primary mr-2"></i>
+                                Rating
+                            </h3>
+                            <div class="space-y-2">
+                                <label class="flex items-center p-2 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                                    <input type="checkbox" class="text-primary focus:ring-primary">
+                                    <div class="ml-3 flex items-center">
+                                        <div class="flex text-yellow-400">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                        <span class="ml-2 text-gray-700">5 Stars</span>
+                                    </div>
+                                </label>
+                                <label class="flex items-center p-2 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                                    <input type="checkbox" class="text-primary focus:ring-primary">
+                                    <div class="ml-3 flex items-center">
+                                        <div class="flex text-yellow-400">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </div>
+                                        <span class="ml-2 text-gray-700">4+ Stars</span>
+                                    </div>
+                                </label>
+                                <label class="flex items-center p-2 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                                    <input type="checkbox" class="text-primary focus:ring-primary">
+                                    <div class="ml-3 flex items-center">
+                                        <div class="flex text-yellow-400">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </div>
+                                        <span class="ml-2 text-gray-700">3+ Stars</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Clear Filters Button -->
+                        <!-- <div class="mt-8">
+                            <button id="clear-filters" class="w-full py-3 px-4 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded-xl flex items-center justify-center font-medium transition-all transform hover:scale-105">
+                                <i class="fas fa-times-circle mr-2"></i>
+                                Clear All Filters
+                            </button>
+                        </div> -->
+                    </div>
+                </div>
+                
+                <!-- Products Main Area -->
+                <div class="lg:w-3/4">
+                    <!-- Products Toolbar -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 mb-8 animate-slide-up" style="animation-delay: 0.2s">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div class="flex items-center gap-4">
+                                <span class="text-gray-700 font-medium">Sort by:</span>
+                                <select id="sort-select" class="px-4 py-2 border border-gray-200 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none">
+                                    <option value="newest">Newest First</option>
+                                    <option value="price-low">Price: Low to High</option>
+                                    <option value="price-high">Price: High to Low</option>
+                                    <option value="popularity">Most Popular</option>
+                                    <option value="rating">Highest Rated</option>
+                                </select>
+                            </div>
+                            
+                            <div class="flex items-center gap-2">
+                                <span class="text-gray-700 font-medium">View:</span>
+                                <div class="flex bg-gray-100 rounded-lg p-1">
+                                    <button class="view-btn grid-view-btn px-3 py-2 rounded-md bg-primary text-white" aria-label="Grid View">
+                                        <i class="fas fa-th"></i>
+                                    </button>
+                                    <button class="view-btn list-view-btn px-3 py-2 rounded-md text-gray-600 hover:bg-white hover:shadow-sm transition-all" aria-label="List View">
+                                        <i class="fas fa-list"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Products Grid -->
+                    <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                        <!-- Products will be loaded dynamically -->
+                    </div>
+                    
+                    <!-- Product Count -->
+                    <div class="text-center mb-8">
+                        <span id="product-count" class="text-gray-600 font-medium">Loading products...</span>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div id="pagination" class="flex justify-center">
+                        <!-- Pagination will be generated dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>organikaon</h3>
+                    <p>Your trusted source for natural and organic products.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Shop</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Returns & Exchanges</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 organikaon. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/products-page.js"></script>
+</body>
+
+</html>

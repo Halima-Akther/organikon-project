@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Details - Organikaon</title>
+    <link rel="icon" href="img/icon.png">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/pages/blog.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#10b981',
+                        'primary-dark': '#059669',
+                        'accent': '#f59e0b',
+                        'accent-dark': '#d97706'
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 1s ease-out',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'bounce-in': 'bounceIn 1s ease-out',
+                        'scale-in': 'scaleIn 0.6s ease-out',
+                        'float': 'float 6s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        bounceIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.3)' },
+                            '50%': { opacity: '1', transform: 'scale(1.05)' },
+                            '70%': { transform: 'scale(0.9)' },
+                            '100%': { transform: 'scale(1)' }
+                        },
+                        scaleIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.8)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' }
+                        },
+                        float: {
+                            '0%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                            '100%': { transform: 'translateY(0px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="flex flex-col min-h-screen bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-gray-900 text-white px-8 py-4 sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-10">
+                <div class="text-xl font-bold">
+                    <a href="index.html" class="flex items-center">
+                        
+                        Organikaon
+                    </a>
+                </div>
+                <div class="hidden md:flex space-x-6 text-sm font-medium">
+                    <a href="index.html" class="hover:text-primary transition-colors">HOME</a>
+                    <a href="products.html" class="hover:text-primary transition-colors">SHOP</a>
+                    <a href="blog.html" class="text-primary transition-colors">BLOG</a>
+                    <a href="about.html" class="hover:text-primary transition-colors">ABOUT US</a>
+                    <a href="reviews.html" class="hover:text-primary transition-colors">REVIEWS</a>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="#" class="hover:text-primary transition-colors"><i class="fas fa-search"></i></a>
+                <a href="#" class="hover:text-primary transition-colors"><i class="fas fa-user"></i></a>
+                <a href="#" class="hover:text-primary transition-colors"><i class="fas fa-heart"></i></a>
+                <a href="#" class="hover:text-primary transition-colors"><i class="fas fa-shopping-cart"></i></a>
+                <button class="md:hidden hover:text-primary transition-colors">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumbs -->
+    <div class="bg-gray-100 py-3">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center text-sm text-gray-600">
+                <a href="index.html" class="hover:text-primary">Home</a>
+                <span class="mx-2">/</span>
+                <a href="blog.html" class="hover:text-primary">Blog</a>
+                <span class="mx-2">/</span>
+                <span class="text-primary font-medium blog-title">Article Title</span>
+            </div>
+        </div>
+    </div>
+
+    <main class="flex-grow">
+        <!-- Blog Article Content -->
+        <article class="container mx-auto px-4 py-12 max-w-4xl">
+            <div class="mb-8 animate-fade-in">
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6 blog-title">Article Title Will Appear Here</h1>
+                
+                <div class="flex flex-wrap items-center gap-6 text-gray-600 mb-8">
+                    <div class="flex items-center gap-3">
+                        <img src="" alt="Author" class="blog-author-img w-12 h-12 rounded-full border-2 border-primary">
+                        <div>
+                            <p class="font-semibold text-gray-800 blog-author-name">Author Name</p>
+                            <p class="text-sm blog-author-role">Author Role</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-calendar-alt text-primary"></i>
+                        <span class="blog-date">January 1, 2025</span>
+                    </div>
+                    
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-clock text-primary"></i>
+                        <span class="blog-read-time">5 min read</span>
+                    </div>
+                    
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-tag text-primary"></i>
+                        <span class="blog-category">Category</span>
+                    </div>
+                </div>
+                
+                <div class="relative w-full h-80 md:h-96 rounded-2xl overflow-hidden mb-10">
+                    <img src="" alt="Article Featured Image" class="blog-image w-full h-full object-cover">
+                </div>
+            </div>
+            
+            <!-- Article Content -->
+            <div class="prose prose-lg max-w-none blog-content animate-fade-in" style="animation-delay: 0.2s">
+                <!-- Content will be loaded dynamically -->
+                <p>Loading article content...</p>
+            </div>
+            
+            <!-- Tags Section -->
+            <div class="mt-10 pt-6 border-t border-gray-200 animate-fade-in" style="animation-delay: 0.3s">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Tags</h3>
+                <div class="flex flex-wrap gap-2 blog-tags">
+                    <!-- Tags will be loaded dynamically -->
+                </div>
+            </div>
+            
+            <!-- Author Bio -->
+            <div class="mt-10 pt-6 border-t border-gray-200 animate-fade-in" style="animation-delay: 0.4s">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">About the Author</h3>
+                <div class="flex items-start gap-4">
+                    <img src="" alt="Author" class="blog-author-img w-16 h-16 rounded-full border-2 border-primary">
+                    <div>
+                        <p class="font-semibold text-gray-800 blog-author-name">Author Name</p>
+                        <p class="text-sm blog-author-role mb-2">Author Role</p>
+                        <p class="text-gray-600 blog-author-bio">Author bio will appear here with details about their expertise and background.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Share Article -->
+            <div class="mt-10 pt-6 border-t border-gray-200 animate-fade-in" style="animation-delay: 0.5s">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Share this Article</h3>
+                <div class="flex gap-3">
+                    <button class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center hover:bg-blue-700 transition-colors">
+                        <i class="fab fa-facebook-f"></i>
+                    </button>
+                    <button class="w-10 h-10 rounded-full bg-blue-400 text-white flex items-center justify-center hover:bg-blue-500 transition-colors">
+                        <i class="fab fa-twitter"></i>
+                    </button>
+                    <button class="w-10 h-10 rounded-full bg-red-600 text-white flex items-center justify-center hover:bg-red-700 transition-colors">
+                        <i class="fab fa-pinterest"></i>
+                    </button>
+                    <button class="w-10 h-10 rounded-full bg-green-600 text-white flex items-center justify-center hover:bg-green-700 transition-colors">
+                        <i class="fab fa-whatsapp"></i>
+                    </button>
+                    <button class="w-10 h-10 rounded-full bg-blue-800 text-white flex items-center justify-center hover:bg-blue-900 transition-colors">
+                        <i class="fab fa-linkedin-in"></i>
+                    </button>
+                </div>
+            </div>
+        </article>
+        
+        <!-- Related Articles -->
+        <section class="bg-gray-100 py-16">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-gray-800 mb-10 text-center animate-slide-up">Related Articles</h2>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 related-articles">
+                    <!-- Related articles will be loaded dynamically -->
+                    <div class="bg-white rounded-xl shadow-md p-4 animate-pulse">
+                        <div class="h-40 bg-gray-200 rounded-lg mb-4"></div>
+                        <div class="h-6 bg-gray-200 rounded w-3/4 mb-2"></div>
+                        <div class="h-4 bg-gray-200 rounded w-1/2"></div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-md p-4 animate-pulse">
+                        <div class="h-40 bg-gray-200 rounded-lg mb-4"></div>
+                        <div class="h-6 bg-gray-200 rounded w-3/4 mb-2"></div>
+                        <div class="h-4 bg-gray-200 rounded w-1/2"></div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-md p-4 animate-pulse">
+                        <div class="h-40 bg-gray-200 rounded-lg mb-4"></div>
+                        <div class="h-6 bg-gray-200 rounded w-3/4 mb-2"></div>
+                        <div class="h-4 bg-gray-200 rounded w-1/2"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Organikaon</h3>
+                    <p class="text-gray-400 mb-4">Natural skincare products made with organic ingredients for healthy and radiant skin.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-primary transition-colors">Home</a></li>
+                        <li><a href="products.html" class="text-gray-400 hover:text-primary transition-colors">Shop</a></li>
+                        <li><a href="blog.html" class="text-gray-400 hover:text-primary transition-colors">Blog</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-primary transition-colors">About Us</a></li>
+                        <li><a href="reviews.html" class="text-gray-400 hover:text-primary transition-colors">Reviews</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Contact</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start space-x-2">
+                            <i class="fas fa-map-marker-alt mt-1 text-primary"></i>
+                            <span class="text-gray-400">123 Organic Street, Natureville, NA 12345</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-phone text-primary"></i>
+                            <span class="text-gray-400">+1 (234) 567-8900</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-envelope text-primary"></i>
+                            <span class="text-gray-400">info@organikaon.com</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Newsletter</h3>
+                    <p class="text-gray-400 mb-4">Subscribe to our newsletter to get updates on our latest products and offers.</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-2 w-full rounded-l-md focus:outline-none text-gray-800">
+                        <button type="submit" class="bg-primary hover:bg-primary-dark px-4 py-2 rounded-r-md transition-colors">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-10 pt-6 text-center text-gray-400">
+                <p>© 2025 Organikaon. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTopBtn" class="fixed bottom-8 right-8 bg-primary text-white p-3 rounded-full shadow-lg hover:bg-primary-dark transition hidden z-50">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="js/blog-details.js"></script>
+</body>
+</html>

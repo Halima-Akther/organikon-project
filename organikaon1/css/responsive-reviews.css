@@ -1,0 +1,163 @@
+/* Enhanced Responsive Reviews Grid */
+
+/* Make the grid more responsive with better breakpoints */
+#reviewsGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    width: 100%;
+}
+
+/* Small devices (tablets) */
+@media (min-width: 640px) {
+    #reviewsGrid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+}
+
+/* Medium devices (desktops) */
+@media (min-width: 768px) {
+    #reviewsGrid {
+        gap: 2rem;
+    }
+}
+
+/* Large devices (large desktops) */
+@media (min-width: 1024px) {
+    #reviewsGrid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Make review cards more responsive */
+#reviewsGrid > div {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#reviewsGrid > div:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Better padding on smaller screens */
+#reviewsGrid .p-8 {
+    padding: 1.25rem !important;
+}
+
+@media (min-width: 640px) {
+    #reviewsGrid .p-8 {
+        padding: 1.5rem !important;
+    }
+}
+
+@media (min-width: 768px) {
+    #reviewsGrid .p-8 {
+        padding: 2rem !important;
+    }
+}
+
+/* Improve layout of the review card header */
+#reviewsGrid .flex.items-center.justify-between.mb-6 {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+@media (min-width: 640px) {
+    #reviewsGrid .flex.items-center.justify-between.mb-6 {
+        flex-direction: row;
+        align-items: center;
+        margin-bottom: 1.5rem;
+    }
+}
+
+/* Make rating badge responsive */
+#reviewsGrid .bg-gradient-to-r.from-yellow-400.to-yellow-500 {
+    align-self: flex-start;
+    padding: 0.25rem 0.5rem;
+}
+
+@media (min-width: 640px) {
+    #reviewsGrid .bg-gradient-to-r.from-yellow-400.to-yellow-500 {
+        padding: 0.25rem 0.75rem;
+    }
+}
+
+/* Improve quote responsiveness */
+#reviewsGrid blockquote {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+@media (min-width: 640px) {
+    #reviewsGrid blockquote {
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+    }
+}
+
+@media (min-width: 768px) {
+    #reviewsGrid blockquote {
+        font-size: 1.125rem;
+    }
+}
+
+/* Adjust quote icons for better small screen display */
+#reviewsGrid .fas.fa-quote-left,
+#reviewsGrid .fas.fa-quote-right {
+    font-size: 1.25rem;
+}
+
+@media (min-width: 768px) {
+    #reviewsGrid .fas.fa-quote-left,
+    #reviewsGrid .fas.fa-quote-right {
+        font-size: 1.5rem;
+    }
+}
+
+/* Make footer actions more responsive */
+#reviewsGrid .bg-gradient-to-r.from-primary\/5.to-primary\/10 {
+    padding: 0.75rem 1.25rem;
+}
+
+@media (min-width: 768px) {
+    #reviewsGrid .bg-gradient-to-r.from-primary\/5.to-primary\/10 {
+        padding: 1rem 2rem;
+    }
+}
+
+/* Improve button text visibility on mobile */
+#reviewsGrid .hidden.sm\:inline {
+    display: inline;
+    font-size: 0.75rem;
+}
+
+@media (min-width: 640px) {
+    #reviewsGrid .hidden.sm\:inline {
+        font-size: 0.875rem;
+    }
+}
+
+/* Make customer images more responsive */
+#reviewsGrid .w-12.h-12.rounded-full {
+    width: 2.5rem;
+    height: 2.5rem;
+}
+
+@media (min-width: 640px) {
+    #reviewsGrid .w-12.h-12.rounded-full {
+        width: 3rem;
+        height: 3rem;
+    }
+}
+
+/* Make the layout more flexible for content */
+#reviewsGrid .flex-grow {
+    flex: 1 1 auto;
+}

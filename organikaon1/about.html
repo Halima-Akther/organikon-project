@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Organikaon</title>
+    <link rel="icon" href="img/icon.png">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/pages/about.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#10b981',
+                        'primary-dark': '#059669',
+                        'accent': '#f59e0b',
+                        'accent-dark': '#d97706'
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 1s ease-out',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'bounce-in': 'bounceIn 1s ease-out',
+                        'scale-in': 'scaleIn 0.6s ease-out',
+                        'float': 'float 6s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        bounceIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.3)' },
+                            '50%': { opacity: '1', transform: 'scale(1.05)' },
+                            '70%': { transform: 'scale(0.9)' },
+                            '100%': { transform: 'scale(1)' }
+                        },
+                        scaleIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.8)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+</head>
+
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1><a href="index.html">Organikaon</a></h1>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Shop</a></li>
+                    <li><a href="about.html" class="active">About Us</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                </ul>
+            </nav>
+            <div class="nav-icons">
+                <a href="#" id="search-icon"><i class="fas fa-search"></i></a>
+                <a href="cart.html"><i class="fas fa-shopping-cart"></i><span id="cart-count">0</span></a>
+                <a href="login.html" id="user-icon"><i class="fas fa-user"></i></a>
+                <div class="menu-toggle" id="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="search-overlay">
+        <div class="search-close" id="search-close">&times;</div>
+        <div class="search-form">
+            <input type="text" placeholder="Search for products..." id="search-input">
+            <button type="submit"><i class="fas fa-search"></i></button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative py-20 bg-gradient-to-br from-primary via-primary-dark to-green-800 text-white overflow-hidden animate-fade-in">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-20 left-20 w-40 h-40 bg-white rounded-full animate-float"></div>
+            <div class="absolute bottom-20 right-20 w-32 h-32 bg-accent rounded-full animate-float" style="animation-delay: 1s"></div>
+            <div class="absolute top-1/2 left-1/4 w-24 h-24 bg-white rounded-full animate-float" style="animation-delay: 2s"></div>
+        </div>
+        
+        <div class="relative max-w-6xl mx-auto px-6 text-center">
+            <div class="inline-flex items-center px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full mb-8 animate-slide-up">
+                <i class="fas fa-leaf text-accent mr-2"></i>
+                <span class="font-semibold">About Organikaon</span>
+            </div>
+            
+            <h1 class="text-5xl md:text-6xl font-bold mb-6 animate-slide-up" style="animation-delay: 0.2s">
+                Nurturing Beauty with <span class="text-accent">Nature's Power</span>
+            </h1>
+            
+            <p class="text-xl md:text-2xl opacity-90 mb-8 max-w-3xl mx-auto animate-slide-up" style="animation-delay: 0.4s">
+                Discover our journey, mission, and commitment to providing 100% natural and sustainable skincare solutions
+            </p>
+            
+            <div class="flex justify-center items-center gap-6 animate-bounce-in" style="animation-delay: 0.6s">
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-calendar text-accent"></i>
+                    <span>Since 2020</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-leaf text-accent"></i>
+                    <span>100% Natural</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-heart text-accent"></i>
+                    <span>Cruelty-Free</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="animate-slide-up">
+                    <div class="inline-flex items-center px-4 py-2 bg-primary/10 text-primary rounded-full mb-6">
+                        <i class="fas fa-book-open mr-2"></i>
+                        <span class="font-semibold">Our Story</span>
+                    </div>
+                    
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">
+                        From Nature's <span class="text-primary">Inspiration</span>
+                    </h2>
+                    
+                    <p class="text-lg text-gray-600 leading-relaxed mb-6">
+                        Founded in 2020, Organikaon started with a simple yet powerful mission: to provide 100% natural and sustainable skincare products that truly work. Our founders, inspired by the healing power of nature, set out to create a line of products that nourish the skin without harmful chemicals.
+                    </p>
+                    
+                    <p class="text-lg text-gray-600 leading-relaxed mb-8">
+                        Every product in our collection is carefully crafted using time-tested natural ingredients, sourced ethically and sustainably from around the world.
+                    </p>
+                    
+                    <div class="flex items-center gap-6">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-primary mb-1">5+</div>
+                            <div class="text-sm text-gray-600">Years Experience</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-primary mb-1">50+</div>
+                            <div class="text-sm text-gray-600">Natural Products</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-primary mb-1">10k+</div>
+                            <div class="text-sm text-gray-600">Happy Customers</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="animate-slide-up" style="animation-delay: 0.2s">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&h=400&fit=crop" alt="Our Story" class="w-full h-96 object-cover rounded-3xl shadow-2xl">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-3xl"></div>
+                        
+                        <!-- Floating Elements -->
+                        <div class="absolute -top-6 -left-6 w-24 h-24 bg-primary/20 rounded-full animate-float"></div>
+                        <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-accent/20 rounded-full animate-float" style="animation-delay: 1s"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Mission & Vision Section -->
+    <section class="py-20 bg-gradient-to-br from-gray-50 to-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="animate-slide-up">
+                <div class="inline-flex items-center px-4 py-2 bg-accent/10 text-accent rounded-full mb-8">
+                    <i class="fas fa-bullseye mr-2"></i>
+                    <span class="font-semibold">Mission & Vision</span>
+                </div>
+                
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-8">
+                    Beauty Through <span class="text-accent">Nature</span>
+                </h2>
+                
+                <div class="bg-white rounded-3xl shadow-xl p-8 md:p-12">
+                    <p class="text-xl md:text-2xl text-gray-700 leading-relaxed italic mb-8">
+                        "We are committed to promoting beauty through nature. Our vision is a world where skincare is safe, eco-friendly, and effective for all skin types."
+                    </p>
+                    
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-leaf text-primary text-2xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-lg mb-2">Cruelty-Free</h3>
+                            <p class="text-gray-600 text-sm">Never tested on animals</p>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-recycle text-primary text-2xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-lg mb-2">Biodegradable</h3>
+                            <p class="text-gray-600 text-sm">Eco-friendly packaging</p>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-handshake text-primary text-2xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-lg mb-2">Ethically Sourced</h3>
+                            <p class="text-gray-600 text-sm">Fair trade ingredients</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Core Values Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16 animate-slide-up">
+                <div class="inline-flex items-center px-4 py-2 bg-primary/10 text-primary rounded-full mb-8">
+                    <i class="fas fa-gem mr-2"></i>
+                    <span class="font-semibold">Our Values</span>
+                </div>
+                
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">
+                    What We <span class="text-primary">Stand For</span>
+                </h2>
+                
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Our core values guide everything we do, from product development to customer service
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="group bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 p-8 border border-gray-100 hover:border-primary/20 animate-slide-up" style="animation-delay: 0.1s">
+                    <div class="w-20 h-20 bg-gradient-to-br from-primary to-primary-dark rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-eye text-white text-2xl"></i>
+                    </div>
+                    
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">Transparency</h3>
+                    
+                    <p class="text-gray-600 leading-relaxed text-center">
+                        We believe in complete transparency about our ingredients, processes, and sourcing. Every product comes with detailed information about what's inside and where it comes from.
+                    </p>
+                </div>
+                
+                <div class="group bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 p-8 border border-gray-100 hover:border-primary/20 animate-slide-up" style="animation-delay: 0.2s">
+                    <div class="w-20 h-20 bg-gradient-to-br from-green-500 to-green-700 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-seedling text-white text-2xl"></i>
+                    </div>
+                    
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">Sustainability</h3>
+                    
+                    <p class="text-gray-600 leading-relaxed text-center">
+                        All our packaging and processes are designed to minimize environmental impact. We're committed to protecting the planet for future generations.
+                    </p>
+                </div>
+                
+                <div class="group bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 p-8 border border-gray-100 hover:border-primary/20 animate-slide-up" style="animation-delay: 0.3s">
+                    <div class="w-20 h-20 bg-gradient-to-br from-accent to-accent-dark rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-lightbulb text-white text-2xl"></i>
+                    </div>
+                    
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">Innovation</h3>
+                    
+                    <p class="text-gray-600 leading-relaxed text-center">
+                        We strive to innovate skincare through nature-powered ingredients, combining traditional wisdom with modern science for optimal results.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-green-600 dark:bg-green-700 text-white py-8 mt-16">
+        <div class="max-w-7xl mx-auto text-center px-6">
+            <div class="flex justify-center gap-8 mb-6">
+                <!-- Social icons as inline SVG -->
+                <a href="#" aria-label="Facebook" class="hover:text-gray-300">
+                    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+                        <path
+                            d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54v-2.89h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562v1.875h2.773l-.443 2.89h-2.33V21.878C18.343 21.128 22 16.991 22 12z" />
+                    </svg>
+                </a>
+                <a href="#" aria-label="Twitter" class="hover:text-gray-300">
+                    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+                        <path
+                            d="M22.46 6c-.77.35-1.6.59-2.46.69a4.3 4.3 0 0 0 1.89-2.37 8.59 8.59 0 0 1-2.72 1.04 4.28 4.28 0 0 0-7.29 3.9A12.14 12.14 0 0 1 3.15 4.6a4.28 4.28 0 0 0 1.32 5.7 4.27 4.27 0 0 1-1.94-.54v.05a4.28 4.28 0 0 0 3.43 4.2 4.3 4.3 0 0 1-1.93.07 4.29 4.29 0 0 0 4 2.97A8.6 8.6 0 0 1 2 19.54 12.14 12.14 0 0 0 8.29 21c7.55 0 11.68-6.26 11.68-11.68 0-.18 0-.35-.01-.53A8.36 8.36 0 0 0 22.46 6z" />
+                    </svg>
+                </a>
+                <a href="#" aria-label="Instagram" class="hover:text-gray-300">
+                    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+                        <path
+                            d="M7.75 2A5.75 5.75 0 0 0 2 7.75v8.5A5.75 5.75 0 0 0 7.75 22h8.5A5.75 5.75 0 0 0 22 16.25v-8.5A5.75 5.75 0 0 0 16.25 2h-8.5zm0 1.5h8.5A4.25 4.25 0 0 1 20.5 7.75v8.5a4.25 4.25 0 0 1-4.25 4.25h-8.5a4.25 4.25 0 0 1-4.25-4.25v-8.5A4.25 4.25 0 0 1 7.75 3.5zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 1.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm4.25-.88a1.13 1.13 0 1 0 0 2.26 1.13 1.13 0 0 0 0-2.26z" />
+                    </svg>
+                </a>
+                <a href="#" aria-label="YouTube" class="hover:text-gray-300">
+                    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+                        <path
+                            d="M10 15l5-3-5-3v6zm12-3c0-1.94-.06-3.25-.22-4.12a3.19 3.19 0 0 0-2.24-2.25C18.68 5.28 12 5.28 12 5.28s-6.68 0-7.54.35a3.19 3.19 0 0 0-2.24 2.25C2.06 8.75 2 10.06 2 12s.06 3.25.22 4.12a3.19 3.19 0 0 0 2.24 2.25c.86.35 7.54.35 7.54.35s6.68 0 7.54-.35a3.19 3.19 0 0 0 2.24-2.25c.16-.87.22-2.18.22-4.12z" />
+                    </svg>
+                </a>
+                <a href="#" aria-label="LinkedIn" class="hover:text-gray-300">
+                    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+                        <path
+                            d="M4.98 3.5A2.5 2.5 0 0 0 2.5 6a2.5 2.5 0 1 0 5 0 2.5 2.5 0 0 0-2.52-2.5zM3 8h4v13H3V8zm6 0h3.64v1.71h.05a3.99 3.99 0 0 1 3.59-1.98C19.45 7.73 21 9.3 21 12.46V21h-4v-7.33c0-1.75-.64-2.95-2.25-2.95-1.23 0-1.96.83-2.28 1.63-.12.3-.15.72-.15 1.14V21h-4V8z" />
+                    </svg>
+                </a>
+            </div>
+            <p>&copy; 2025 Organic Skincare. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+        }
+
+        // Mobile menu toggle script
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+
+</html>

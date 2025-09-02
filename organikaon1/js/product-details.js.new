@@ -1,0 +1,242 @@
+/**
+ * Product Details Page
+ * This script handles loading and displaying product details from the URL parameter
+ * Created: August 2025
+ */
+
+// Global variables
+let currentProduct = null;
+let currentQuantity = 1;
+
+// DOM Elements
+const productTitle = document.getElementById('product-title');
+const productCategory = document.getElementById('product-category');
+const productPrice = document.getElementById('product-price');
+const productOriginalPrice = document.getElementById('original-price');
+const productDiscountBadge = document.querySelector('.bg-red-100.text-red-600');
+const productRating = document.getElementById('product-rating');
+const ratingCount = document.getElementById('rating-count');
+const productDescription = document.getElementById('product-description');
+const productSKU = document.getElementById('product-sku');
+const productAvailability = document.getElementById('product-availability');
+const productTags = document.getElementById('product-tags');
+const mainProductImage = document.getElementById('main-product-image');
+const productThumbnails = document.getElementById('product-thumbnails');
+const breadcrumbProduct = document.getElementById('breadcrumb-product');
+const fullDescription = document.getElementById('full-description');
+const ingredientsContent = document.getElementById('ingredients-content');
+const usageContent = document.getElementById('usage-content');
+const reviewsList = document.getElementById('reviews-list');
+const reviewCount = document.getElementById('review-count');
+const relatedProducts = document.getElementById('related-products');
+const decreaseQuantity = document.getElementById('decrease-quantity');
+const increaseQuantity = document.getElementById('increase-quantity');
+const productQuantity = document.getElementById('product-quantity');
+const addToCartBtn = document.getElementById('add-to-cart-btn');
+const wishlistBtn = document.getElementById('wishlist-btn');
+const reviewForm = document.getElementById('review-form');
+const tabButtons = document.querySelectorAll('.tab-btn');
+const tabContents = document.querySelectorAll('.tab-content');
+
+/**
+ * Reset UI elements before loading new product data
+ * This prevents any stale/hardcoded content from showing
+ */
+function resetProductUI() {
+    // Reset text elements
+    productTitle.textContent = 'Loading...';
+    productCategory.textContent = 'Loading...';
+    productPrice.textContent = '৳0.00';
+    productDescription.textContent = 'Loading product details...';
+    productSKU.textContent = 'Loading...';
+    productTags.innerHTML = '';
+    
+    // Reset image
+    mainProductImage.src = 'img/products/product-placeholder.jpg';
+    productThumbnails.innerHTML = '';
+    
+    // Reset breadcrumb
+    breadcrumbProduct.textContent = 'Product Details';
+    
+    // Hide discount badge if exists
+    if (productDiscountBadge) {
+        productDiscountBadge.style.display = 'none';
+    }
+    if (productOriginalPrice) {
+        productOriginalPrice.style.display = 'none';
+    }
+    
+    // Reset related products
+    if (relatedProducts) {
+        relatedProducts.innerHTML = '<div class="text-center py-8">Loading related products...</div>';
+    }
+    
+    console.log('Product UI reset complete');
+}
+
+/**
+ * Initialize the product details page
+ * This function runs on page load and sets up event listeners
+ */
+document.addEventListener('DOMContentLoaded', () => {
+    console.log('Product details page loaded');
+    
+    // Reset UI first to clear any hardcoded elements
+    resetProductUI();
+    
+    // Initialize cart counter
+    updateCartCount();
+    
+    // Check URL for product ID parameter
+    if (productId) {
+        console.log('Found product ID in URL:', productId);
+        
+        // Load product details
+        loadProductDetails(productId);
+    } else {
+        console.warn('No product ID provided in URL');
+        
+        // Show error message
+        showToast('No product ID provided', 'error');
+        
+        // Redirect to products page if no ID is provided
+        setTimeout(() => {
+            window.location.href = 'products.html';
+        }, 1500);
+    }
+});
+
+/**
+ * Load product details based on product ID
+ * @param {number} id - The product ID
+ */
+function loadProductDetails(id) {
+    console.log('Loading product with ID:', id);
+    
+    // Ensure productId is a number for consistent comparison
+    const productId = parseInt(id);
+    
+    // First check if products array exists
+    if (!window.products || !Array.isArray(window.products)) {
+        console.error('Products array not found or invalid');
+        showToast('Error loading product data', 'error');
+        return;
+    }
+    
+    console.log('Available products:', products.length);
+    console.log('Product IDs in array:', products.map(p => parseInt(p.id)).join(', '));
+    
+    // Find the product with matching ID by ensuring type consistency with parseInt
+    currentProduct = products.find(product => parseInt(product.id) === productId);
+    
+    // Debug logging for troubleshooting
+    console.log('Found product:', currentProduct);
+    
+    // Handle product not found case
+    if (!currentProduct) {
+        console.error(`Product with ID ${productId} not found in products array`);
+        showToast('Product not found', 'error');
+        setTimeout(() => {
+            window.location.href = 'products.html';
+        }, 2000);
+        return;
+    }
+    
+    // Update page title and metadata with product name
+    document.title = `${currentProduct.title} - Organikaon`;
+    
+    // Update breadcrumb
+    breadcrumbProduct.textContent = currentProduct.title;
+    
+    // Update product details
+    productTitle.textContent = currentProduct.title;
+    productCategory.textContent = currentProduct.category;
+    
+    // Update price (handle discounts)
+    if (currentProduct.oldPrice) {
+        const discount = Math.round(((currentProduct.oldPrice - currentProduct.price) / currentProduct.oldPrice) * 100);
+        productPrice.textContent = `৳${currentProduct.price.toFixed(2)}`;
+        productOriginalPrice.textContent = `৳${currentProduct.oldPrice.toFixed(2)}`;
+        productOriginalPrice.style.display = 'inline';
+        if (productDiscountBadge) {
+            productDiscountBadge.textContent = `${discount}% OFF`;
+            productDiscountBadge.style.display = 'inline';
+        }
+    } else {
+        productPrice.textContent = `৳${currentProduct.price.toFixed(2)}`;
+        if (productOriginalPrice) {
+            productOriginalPrice.style.display = 'none';
+        }
+        if (productDiscountBadge) {
+            productDiscountBadge.style.display = 'none';
+        }
+    }
+    
+    // Update description
+    productDescription.textContent = currentProduct.description;
+    
+    // Update SKU
+    if (productSKU && currentProduct.sku) {
+        productSKU.textContent = currentProduct.sku;
+    }
+    
+    // Update availability
+    if (productAvailability) {
+        productAvailability.textContent = currentProduct.inStock ? 'In Stock' : 'Out of Stock';
+        productAvailability.className = currentProduct.inStock ? 'text-green-600' : 'text-red-600';
+    }
+    
+    // Update tags
+    if (productTags && currentProduct.tags && currentProduct.tags.length > 0) {
+        productTags.innerHTML = '';
+        currentProduct.tags.forEach(tag => {
+            const tagElement = document.createElement('span');
+            tagElement.className = 'inline-block bg-gray-100 text-gray-700 text-xs rounded px-2 py-1 mr-1 mb-1';
+            tagElement.textContent = tag;
+            productTags.appendChild(tagElement);
+        });
+    }
+    
+    // Load main product image with cache busting
+    if (mainProductImage && currentProduct.image) {
+        const cacheBuster = new Date().getTime();
+        mainProductImage.src = `${currentProduct.image}?v=${cacheBuster}`;
+        mainProductImage.alt = currentProduct.title;
+        
+        console.log('Set main image src:', mainProductImage.src);
+    }
+    
+    // Generate thumbnails
+    generateThumbnails(currentProduct);
+    
+    // Load tab content (description, ingredients, usage)
+    loadTabContent();
+    
+    // Update related products
+    loadRelatedProducts(currentProduct.category);
+    
+    // Initialize ratings based on product ID (dummy data for demonstration)
+    initializeRatings(currentProduct.id);
+    
+    // Update wishlist button
+    updateWishlistButton();
+    
+    // Re-initialize all functionality after product is loaded
+    setTimeout(() => {
+        // Initialize all product-specific functionality
+        initTabs();
+        initQuantityControls();
+        initAddToCart();
+        initWishlist();
+        
+        // Initialize the first tab content
+        const firstTabBtn = document.querySelector('.tab-btn');
+        if (firstTabBtn) {
+            console.log('Activating first tab for product:', currentProduct.title);
+            firstTabBtn.click();
+        }
+        
+        // Show success message
+        showToast(`Loaded: ${currentProduct.title}`, 'success');
+    }, 200);
+}

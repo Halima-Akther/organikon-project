@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organikaon - Natural & Organic Products</title>
+    <link rel="icon" href="img/icon.png">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/pages/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    
+    <script>
+        // Function to filter products by concern category
+        function filterByCategory(concern) {
+            // Redirect to products page with concern parameter
+            window.location.href = `products.html?concern=${concern}`;
+        }
+    </script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#4CAF50',
+                        'primary-dark': '#2E7D32',
+                        'accent': '#FFC107'
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.8s ease-in-out',
+                        'slide-up': 'slideUp 1s ease-out',
+                        'bounce-in': 'bounceIn 0.8s ease-out',
+                        'float': 'float 3s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(50px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        },
+                        bounceIn: {
+                            '0%': { transform: 'scale(0.3)', opacity: '0' },
+                            '50%': { transform: 'scale(1.05)' },
+                            '70%': { transform: 'scale(0.9)' },
+                            '100%': { transform: 'scale(1)', opacity: '1' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1><a href="index.html">Organikaon</a></h1>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="products.html">Shop</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                </ul>
+            </nav>
+            <div class="nav-icons">
+                <a href="#" id="search-icon"><i class="fas fa-search"></i></a>
+                <a href="cart.html"><i class="fas fa-shopping-cart"></i><span id="cart-count">0</span></a>
+                <a href="login.html" id="user-icon"><i class="fas fa-user"></i></a>
+                <div class="menu-toggle" id="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="search-overlay">
+        <div class="search-close" id="search-close">&times;</div>
+        <div class="search-form">
+            <input type="text" placeholder="Search for products..." id="search-input">
+            <button type="submit"><i class="fas fa-search"></i></button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50 overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute top-10 left-10 w-32 h-32 bg-primary rounded-full animate-float"></div>
+            <div class="absolute top-40 right-20 w-20 h-20 bg-accent rounded-full animate-float" style="animation-delay: 1s"></div>
+            <div class="absolute bottom-20 left-1/4 w-24 h-24 bg-primary-dark rounded-full animate-float" style="animation-delay: 2s"></div>
+        </div>
+        
+        <div class="relative max-w-7xl mx-auto px-6 py-20">
+            <div class="grid lg:grid-cols-2 gap-12 items-center min-h-screen">
+                <!-- Hero Text -->
+                <div class="space-y-8 animate-slide-up">
+                    <div class="inline-flex items-center px-4 py-2 bg-white/80 backdrop-blur-sm rounded-full shadow-lg border border-green-100">
+                        <span class="w-2 h-2 bg-green-400 rounded-full mr-2 animate-pulse"></span>
+                        <span class="text-sm font-medium text-gray-700">100% Natural & Organic</span>
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-800 leading-tight">
+                        Nurture Your 
+                        <span class="bg-gradient-to-r from-primary to-primary-dark bg-clip-text text-transparent animate-bounce-in" style="animation-delay: 0.5s">
+                            Natural Glow
+                        </span>
+                    </h1>
+                    
+                    <p class="text-xl md:text-2xl text-gray-600 leading-relaxed animate-slide-up" style="animation-delay: 0.3s">
+                        Discover our premium organic skincare collection, carefully handcrafted with nature's finest ingredients for your skin's ultimate wellbeing.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 animate-slide-up" style="animation-delay: 0.6s">
+                        <a href="products.html" class="group bg-gradient-to-r from-primary to-primary-dark text-white px-8 py-4 rounded-full font-semibold text-lg shadow-lg hover:shadow-2xl transform hover:scale-105 transition-all duration-300 flex items-center justify-center">
+                            <i class="fas fa-shopping-bag mr-2 group-hover:animate-bounce"></i>
+                            Shop Now
+                        </a>
+                        <a href="about.html" class="group border-2 border-primary text-primary px-8 py-4 rounded-full font-semibold text-lg hover:bg-primary hover:text-white transform hover:scale-105 transition-all duration-300 flex items-center justify-center">
+                            <i class="fas fa-leaf mr-2 group-hover:animate-bounce"></i>
+                            Learn More
+                        </a>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="grid grid-cols-3 gap-6 pt-8 animate-fade-in" style="animation-delay: 0.9s">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-primary mb-1">2.5K+</div>
+                            <div class="text-sm text-gray-600">Happy Customers</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-primary mb-1">100%</div>
+                            <div class="text-sm text-gray-600">Natural</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-primary mb-1">4.8★</div>
+                            <div class="text-sm text-gray-600">Rating</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hero Image -->
+                <div class="relative animate-fade-in" style="animation-delay: 0.4s">
+                    <div class="relative z-10">
+                        <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600&h=700&fit=crop" alt="Natural Skincare Products" class="w-full h-auto rounded-3xl shadow-2xl animate-float">
+                        
+                        <!-- Floating Product Cards -->
+                        <div class="absolute -top-6 -left-6 bg-white p-4 rounded-2xl shadow-xl animate-bounce-in" style="animation-delay: 1.2s">
+                            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=80&h=80&fit=crop" alt="Aloe Vera" class="w-16 h-16 rounded-xl mb-2">
+                            <p class="text-sm font-semibold text-gray-800">Aloe Vera</p>
+                            <p class="text-xs text-gray-500">Moisturizer</p>
+                        </div>
+                        
+                        <div class="absolute -bottom-6 -right-6 bg-white p-4 rounded-2xl shadow-xl animate-bounce-in" style="animation-delay: 1.5s">
+                            <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=80&h=80&fit=crop" alt="Rose Oil" class="w-16 h-16 rounded-xl mb-2">
+                            <p class="text-sm font-semibold text-gray-800">Rose Oil</p>
+                            <p class="text-xs text-gray-500">Serum</p>
+                        </div>
+                        
+                        <div class="absolute top-1/2 -right-8 bg-gradient-to-r from-primary to-primary-dark text-white p-3 rounded-full shadow-xl animate-bounce-in" style="animation-delay: 1.8s">
+                            <i class="fas fa-heart text-xl"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Background Decoration -->
+                    <div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent rounded-3xl transform rotate-6 scale-105 -z-10"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <div class="w-6 h-10 border-2 border-primary rounded-full flex justify-center">
+                <div class="w-1 h-3 bg-primary rounded-full mt-2 animate-pulse"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-white relative overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute top-0 left-0 w-full h-full">
+            <div class="absolute top-10 right-10 w-64 h-64 bg-gradient-to-br from-primary/5 to-transparent rounded-full"></div>
+            <div class="absolute bottom-10 left-10 w-48 h-48 bg-gradient-to-br from-accent/5 to-transparent rounded-full"></div>
+        </div>
+        
+        <div class="relative max-w-7xl mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center mb-16 animate-slide-up">
+                <div class="inline-flex items-center px-4 py-2 bg-primary/10 rounded-full mb-6">
+                    <i class="fas fa-sparkles text-primary mr-2"></i>
+                    <span class="text-primary font-semibold">Why Choose Us</span>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">
+                    Why Choose <span class="text-primary">Organikaon?</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Discover what makes our products special and why thousands of customers trust us for their natural skincare needs
+                </p>
+            </div>
+            
+            <!-- Features Grid -->
+            <div class="grid md:grid-cols-3 gap-8 lg:gap-12">
+                <!-- Feature 1 -->
+                <div class="group text-center animate-slide-up" style="animation-delay: 0.2s">
+                    <div class="relative mb-8">
+                        <div class="w-24 h-24 bg-gradient-to-br from-primary to-primary-dark rounded-2xl flex items-center justify-center mx-auto shadow-lg group-hover:shadow-2xl transform group-hover:scale-110 transition-all duration-500">
+                            <i class="fas fa-leaf text-white text-3xl group-hover:animate-bounce"></i>
+                        </div>
+                        <div class="absolute -top-2 -right-2 w-6 h-6 bg-accent rounded-full flex items-center justify-center">
+                            <i class="fas fa-check text-white text-xs"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 group-hover:text-primary transition-colors">
+                        100% Organic
+                    </h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Only pure ingredients from nature, carefully sourced and sustainably grown. No harmful chemicals, just natural goodness.
+                    </p>
+                    <div class="mt-6 flex justify-center">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=300&h=200&fit=crop" alt="Organic Ingredients" class="w-full max-w-xs rounded-xl shadow-md group-hover:shadow-lg transition-shadow">
+                    </div>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="group text-center animate-slide-up" style="animation-delay: 0.4s">
+                    <div class="relative mb-8">
+                        <div class="w-24 h-24 bg-gradient-to-br from-pink-500 to-rose-600 rounded-2xl flex items-center justify-center mx-auto shadow-lg group-hover:shadow-2xl transform group-hover:scale-110 transition-all duration-500">
+                            <i class="fas fa-heart text-white text-3xl group-hover:animate-bounce"></i>
+                        </div>
+                        <div class="absolute -top-2 -right-2 w-6 h-6 bg-accent rounded-full flex items-center justify-center">
+                            <i class="fas fa-check text-white text-xs"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 group-hover:text-pink-600 transition-colors">
+                        Handcrafted Care
+                    </h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Gentle formulas made with love and attention to every detail. Each product is carefully crafted in small batches.
+                    </p>
+                    <div class="mt-6 flex justify-center">
+                        <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=300&h=200&fit=crop" alt="Handcrafted Products" class="w-full max-w-xs rounded-xl shadow-md group-hover:shadow-lg transition-shadow">
+                    </div>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="group text-center animate-slide-up" style="animation-delay: 0.6s">
+                    <div class="relative mb-8">
+                        <div class="w-24 h-24 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-2xl flex items-center justify-center mx-auto shadow-lg group-hover:shadow-2xl transform group-hover:scale-110 transition-all duration-500">
+                            <i class="fas fa-globe text-white text-3xl group-hover:animate-bounce"></i>
+                        </div>
+                        <div class="absolute -top-2 -right-2 w-6 h-6 bg-accent rounded-full flex items-center justify-center">
+                            <i class="fas fa-check text-white text-xs"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 group-hover:text-blue-600 transition-colors">
+                        Eco Friendly
+                    </h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Sustainable practices that are good for your skin and our planet. Recyclable packaging and ethical sourcing.
+                    </p>
+                    <div class="mt-6 flex justify-center">
+                        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=300&h=200&fit=crop" alt="Eco Friendly" class="w-full max-w-xs rounded-xl shadow-md group-hover:shadow-lg transition-shadow">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom CTA -->
+            <div class="text-center mt-16 animate-fade-in" style="animation-delay: 0.8s">
+                <div class="bg-gradient-to-r from-primary/10 to-primary-dark/10 rounded-3xl p-8 md:p-12">
+                    <h3 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">
+                        Ready to Experience Natural Beauty?
+                    </h3>
+                    <p class="text-gray-600 mb-8 max-w-2xl mx-auto">
+                        Join thousands of satisfied customers who have transformed their skincare routine with our organic products.
+                    </p>
+                    <a href="products.html" class="inline-flex items-center bg-gradient-to-r from-primary to-primary-dark text-white px-8 py-4 rounded-full font-semibold text-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300">
+                        <i class="fas fa-arrow-right mr-2"></i>
+                        Explore Products
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop by Concern Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16 animate-slide-up">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">
+                    Shop by <span class="text-primary">Concern</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Find the perfect solution for your specific skincare needs
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-8">
+                <!-- Row 1 -->
+                <div class="group cursor-pointer animate-slide-up" style="animation-delay: 0.1s" onclick="filterByCategory('acne')">
+                    <div class="relative bg-gradient-to-br from-pink-400 to-purple-600 rounded-3xl p-6 h-32 flex flex-col justify-between overflow-hidden transform hover:scale-105 transition-all duration-300 hover:shadow-xl">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-400 to-green-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="relative z-10">
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mb-2">
+                                <img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=50&h=50&fit=crop&crop=face" alt="Acne" class="w-8 h-8 rounded-full object-cover">
+                            </div>
+                            <div class="text-white">
+                                <h3 class="font-bold text-sm mb-1">ACNE</h3>
+                                <p class="text-xs opacity-90">TREATMENT</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="group cursor-pointer animate-slide-up" style="animation-delay: 0.2s" onclick="filterByCategory('anti-aging')">
+                    <div class="relative bg-gradient-to-br from-pink-400 to-purple-600 rounded-3xl p-6 h-32 flex flex-col justify-between overflow-hidden transform hover:scale-105 transition-all duration-300 hover:shadow-xl">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-400 to-green-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="relative z-10">
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mb-2">
+                                <img src="https://media.istockphoto.com/id/516282921/photo/beauty-concept-skin-aging-anti-aging-procedures-rejuvenation-lifting.jpg?s=612x612&w=0&k=20&c=ANXQQ_FsajFltCpH5Rw9WTcyfkoCbrUhRUJ2olooWgU=" alt="Anti Aging" class="w-8 h-8 rounded-full object-cover">
+                            </div>
+                            <div class="text-white">    
+                                <h3 class="font-bold text-sm mb-1">ANTI AGING</h3>
+                                <p class="text-xs opacity-90">TREATMENT</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="group cursor-pointer animate-slide-up" style="animation-delay: 0.3s" onclick="filterByCategory('dandruff')">
+                    <div class="relative bg-gradient-to-br from-pink-400 to-purple-600 rounded-3xl p-6 h-32 flex flex-col justify-between overflow-hidden transform hover:scale-105 transition-all duration-300 hover:shadow-xl">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-400 to-green-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="relative z-10">
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mb-2">
+                                <img src="https://images.unsplash.com/photo-1522336572468-97b06e8ef143?w=50&h=50&fit=crop&crop=face" alt="Dandruff" class="w-8 h-8 rounded-full object-cover">
+                            </div>
+                            <div class="text-white">
+                                <h3 class="font-bold text-sm mb-1">DANDRUFF</h3>
+                                <p class="text-xs opacity-90">SOLUTION</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="group cursor-pointer animate-slide-up" style="animation-delay: 0.4s" onclick="filterByCategory('dry-skin')">
+                    <div class="relative bg-gradient-to-br from-pink-400 to-purple-600 rounded-3xl p-6 h-32 flex flex-col justify-between overflow-hidden transform hover:scale-105 transition-all duration-300 hover:shadow-xl">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-400 to-green-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="relative z-10">
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mb-2">
+                                <img src="https://images.unsplash.com/photo-1508341421810-36b8fc06075b?w=50&h=50&fit=crop&crop=face" alt="Dry Skin" class="w-8 h-8 rounded-full object-cover">
+                            </div>
+                            <div class="text-white">
+                                <h3 class="font-bold text-sm mb-1">DRY SKIN</h3>
+                                <p class="text-xs opacity-90">TREATMENT</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="group cursor-pointer animate-slide-up" style="animation-delay: 0.5s" onclick="filterByCategory('hair-fall')">
+                    <div class="relative bg-gradient-to-br from-pink-400 to-purple-600 rounded-3xl p-6 h-32 flex flex-col justify-between overflow-hidden transform hover:scale-105 transition-all duration-300 hover:shadow-xl">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-400 to-green-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="relative z-10">
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mb-2">
+                                <img src="https://images.unsplash.com/photo-1519735777090-ec97162dc266?w=50&h=50&fit=crop&crop=face" alt="Hair Fall" class="w-8 h-8 rounded-full object-cover">
+                            </div>
+                            <div class="text-white">
+                                <h3 class="font-bold text-sm mb-1">HAIR FALL</h3>
+                                <p class="text-xs opacity-90">TREATMENT</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Row 2 -->
+                <div class="group cursor-pointer animate-slide-up" style="animation-delay: 0.6s" onclick="filterByCategory('oil-control')">
+                    <div class="relative bg-gradient-to-br from-pink-400 to-purple-600 rounded-3xl p-6 h-32 flex flex-col justify-between overflow-hidden transform hover:scale-105 transition-all duration-300 hover:shadow-xl">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-400 to-green-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="relative z-10">
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mb-2">
+                                <img src="https://media.istockphoto.com/id/1426216557/photo/beautiful-woman-using-mattifying-wipe-on-white-background.jpg?s=612x612&w=0&k=20&c=6IXGXtc79T03jSL_N-xsFsZcYSIyBwnrintw0wbDwWw=" alt="Oil Control" class="w-8 h-8 rounded-full object-cover">
+                            </div>
+                            <div class="text-white">
+                                <h3 class="font-bold text-sm mb-1">OIL CONTROL</h3>
+                                <p class="text-xs opacity-90">SOLUTION</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="group cursor-pointer animate-slide-up" style="animation-delay: 0.7s" onclick="filterByCategory('pore-care')">
+                    <div class="relative bg-gradient-to-br from-pink-400 to-purple-600 rounded-3xl p-6 h-32 flex flex-col justify-between overflow-hidden transform hover:scale-105 transition-all duration-300 hover:shadow-xl">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-400 to-green-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="relative z-10">
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mb-2">
+                                <img src="https://img.freepik.com/free-photo/closeup-young-woman-with-towel-head-pimples-face_273609-14430.jpg?semt=ais_hybrid&w=740" alt="Pore Care" class="w-8 h-8 rounded-full object-cover">
+                            </div>
+                            <div class="text-white">
+                                <h3 class="font-bold text-sm mb-1">PORE CARE</h3>
+                                <p class="text-xs opacity-90">TREATMENT</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="group cursor-pointer animate-slide-up" style="animation-delay: 0.8s" onclick="filterByCategory('spot')">
+                    <div class="relative bg-gradient-to-br from-pink-400 to-purple-600 rounded-3xl p-6 h-32 flex flex-col justify-between overflow-hidden transform hover:scale-105 transition-all duration-300 hover:shadow-xl">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-400 to-green-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="relative z-10">
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mb-2">
+                                <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=50&h=50&fit=crop&crop=face" alt="Spot Treatment" class="w-8 h-8 rounded-full object-cover">
+                            </div>
+                            <div class="text-white">
+                                <h3 class="font-bold text-sm mb-1">SPOT</h3>
+                                <p class="text-xs opacity-90">TREATMENT</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="group cursor-pointer animate-slide-up" style="animation-delay: 0.9s" onclick="filterByCategory('hair-thinning')">
+                    <div class="relative bg-gradient-to-br from-pink-400 to-purple-600 rounded-3xl p-6 h-32 flex flex-col justify-between overflow-hidden transform hover:scale-105 transition-all duration-300 hover:shadow-xl">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-400 to-green-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="relative z-10">
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mb-2">
+                                <img src="https://media.istockphoto.com/id/1323630732/photo/woman-serious-hair-loss-problem-for-health-care-shampoo-and-beauty-product-concept.jpg?s=612x612&w=0&k=20&c=r_uAPkTNHryI8n8nqJyPYAOUQukiJ011A6gYrRSbrCo=" alt="Hair Thinning" class="w-8 h-8 rounded-full object-cover">
+                            </div>
+                            <div class="text-white">
+                                <h3 class="font-bold text-sm mb-1">HAIR THINNING</h3>
+                                <p class="text-xs opacity-90">TREATMENT</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="group cursor-pointer animate-slide-up" style="animation-delay: 1s" onclick="filterByCategory('sun-burn')">
+                    <div class="relative bg-gradient-to-br from-pink-400 to-purple-600 rounded-3xl p-6 h-32 flex flex-col justify-between overflow-hidden transform hover:scale-105 transition-all duration-300 hover:shadow-xl">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-400 to-green-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="relative z-10">
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mb-2">
+                                <img src="https://media.istockphoto.com/id/1249563469/photo/close-up-of-a-sunburn-marks-on-a-womans-back.jpg?s=612x612&w=0&k=20&c=l1M8mrWjJNCRGBFKdcQ3YLjqJQ2UnxSIscaLMtCspfk=" alt="Sun Burn" class="w-8 h-8 rounded-full object-cover">
+                            </div>
+                            <div class="text-white">
+                                <h3 class="font-bold text-sm mb-1">SUN BURN</h3>
+                                <p class="text-xs opacity-90">TREATMENT</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Featured Products -->
+    <section class="featured-products py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="section-header text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-800">Featured Products</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Discover our most popular natural and organic products</p>
+            </div>
+
+            <!-- Products Grid - Will be populated dynamically -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="featured-products-grid">
+                <!-- Products will be inserted here by JavaScript -->
+            </div>
+            
+            <div class="section-footer text-center mt-12">
+                <a href="products.html" class="btn bg-primary hover:bg-primary-dark text-white font-semibold py-3 px-8 rounded-lg transition-all transform hover:scale-105">View All Products</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Preview -->
+    <section class="blog-preview">
+        <div class="container">
+            <div class="section-header">
+                <h2>From Our Blog</h2>
+                <p>Stay updated with the latest tips and insights</p>
+            </div>
+            <div class="blog-grid">
+                <article class="blog-card">
+                    <div class="blog-content">
+                        <h3>5 Organic Skincare Myths</h3>
+                        <p>Debunking common skincare misconceptions with real facts and scientific evidence.</p>
+                        <a href="blog.html" class="blog-link">Read More →</a>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <div class="blog-content">
+                        <h3>DIY Face Masks</h3>
+                        <p>Make your own nourishing masks from kitchen ingredients that actually work.</p>
+                        <a href="blog.html" class="blog-link">Read More →</a>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <div class="blog-content">
+                        <h3>Choosing the Right Oil</h3>
+                        <p>Find which essential oil suits your skin type best for optimal results.</p>
+                        <a href="blog.html" class="blog-link">Read More →</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Wishlist Sidebar -->
+    <div id="wishlist-sidebar" class="fixed top-0 right-0 h-full w-80 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50 flex flex-col">
+        <div class="p-4 border-b flex justify-between items-center bg-gradient-to-r from-primary/20 to-primary/5">
+            <h3 class="text-xl font-bold text-gray-800">My Wishlist</h3>
+            <button id="close-wishlist" class="text-gray-500 hover:text-gray-800 transition-colors">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div id="wishlist-items" class="flex-grow overflow-y-auto p-4">
+            <!-- Wishlist items will be inserted here -->
+            <div id="empty-wishlist" class="text-center py-8">
+                <i class="far fa-heart text-gray-300 text-5xl mb-4"></i>
+                <p class="text-gray-500 mb-4">Your wishlist is empty</p>
+                <a href="products.html" class="btn bg-primary hover:bg-primary-dark text-white px-6 py-2 rounded-lg text-sm">Browse Products</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Wishlist Overlay -->
+    <div id="wishlist-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden"></div>
+    
+    <!-- Toast Notification -->
+    <div id="toast-notification" class="fixed bottom-4 right-4 bg-white rounded-lg shadow-lg p-4 transform translate-y-20 opacity-0 transition-all duration-300 flex items-center z-50 max-w-xs">
+        <div id="toast-icon" class="mr-3 text-primary"></div>
+        <div id="toast-message" class="text-sm">Item added to cart</div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Organikaon</h3>
+                    <p>Your trusted source for natural and organic skincare products. Nurturing your skin with the power of nature.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Shop</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Customer Care</h3>
+                    <ul>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="reviews.html">Reviews</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Organikaon. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Inline JavaScript -->
+    <!-- Load products.js data -->  
+    <script src="js/products.js"></script>
+    
+    <script>
+        // Cart and wishlist data arrays
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+        
+        document.addEventListener("DOMContentLoaded", function () {
+            // Load featured products
+            loadFeaturedProducts();
+            
+            // Initialize wishlist sidebar
+            initWishlistSidebar();
+            
+            // Initialize toast notifications
+            initToast();
+        });
+        
+        // Function to filter by category from Shop by Concern section
+        function filterByCategory(concern) {
+            // Redirect to products page with concern parameter
+            window.location.href = `products.html?concern=${concern}`;
+        }
+        
+        // Function to load featured products - shows 3 random products that change every 30 minutes
+        function loadFeaturedProducts() {
+            const featuredGrid = document.getElementById('featured-products-grid');
+            if (!featuredGrid) return;
+            
+            // Get all featured products
+            const featuredProducts = products.filter(product => product.isFeatured);
+            
+            // Get or create timestamp for last rotation
+            const lastRotation = localStorage.getItem('featuredProductsRotationTime') || 0;
+            const currentTime = new Date().getTime();
+            
+            // Rotation interval (30 minutes = 30 * 60 * 1000 milliseconds)
+            const rotationInterval = 30 * 60 * 1000;
+            
+            // Check if it's time to rotate products
+            let selectedProductIndices;
+            if (currentTime - lastRotation > rotationInterval) {
+                // Time to rotate - generate new random products
+                selectedProductIndices = getRandomIndices(featuredProducts.length, 3);
+                localStorage.setItem('featuredProductsIndices', JSON.stringify(selectedProductIndices));
+                localStorage.setItem('featuredProductsRotationTime', currentTime.toString());
+            } else {
+                // Not time to rotate yet - use existing selection if available
+                try {
+                    selectedProductIndices = JSON.parse(localStorage.getItem('featuredProductsIndices')) || getRandomIndices(featuredProducts.length, 3);
+                } catch (e) {
+                    selectedProductIndices = getRandomIndices(featuredProducts.length, 3);
+                }
+            }
+            
+            // Calculate time until next rotation
+            const timeUntilNextRotation = rotationInterval - (currentTime - lastRotation);
+            const minutesRemaining = Math.max(0, Math.floor(timeUntilNextRotation / 60000));
+            
+            // Clear grid and add header
+            featuredGrid.innerHTML = `
+                <div class="col-span-full text-center mb-4">
+                    <p class="text-sm text-gray-500">Showing 3 featured products (rotates every 30 minutes)</p>
+                    <p class="text-xs text-gray-400">Next rotation in ${minutesRemaining} minutes</p>
+                </div>
+            `;
+            
+            // Add the 3 selected products to grid
+            selectedProductIndices.forEach(index => {
+                if (index < featuredProducts.length) {
+                    const productCard = createProductCard(featuredProducts[index]);
+                    featuredGrid.appendChild(productCard);
+                }
+            });
+            
+            // Set timeout to refresh the section when rotation time comes
+            const timeoutDelay = Math.min(timeUntilNextRotation, 2147483647); // Max setTimeout value
+            if (timeoutDelay > 0) {
+                setTimeout(loadFeaturedProducts, timeoutDelay);
+            }
+        }
+        
+        // Helper function to get random unique indices
+        function getRandomIndices(max, count) {
+            const indices = [];
+            const available = Array.from({length: max}, (_, i) => i);
+            
+            // Get 'count' random indices
+            for (let i = 0; i < count && available.length > 0; i++) {
+                const randomIndex = Math.floor(Math.random() * available.length);
+                indices.push(available[randomIndex]);
+                available.splice(randomIndex, 1);
+            }
+            
+            return indices;
+        }
+        
+        // Function to create a product card
+        function createProductCard(product) {
+            const card = document.createElement('div');
+            card.className = 'bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 animate-fade-in group';
+            
+            const newTag = product.isNew ? '<div class="absolute top-3 left-3 bg-primary text-white px-2 py-1 rounded-full text-xs font-semibold z-10">New</div>' : '';
+            const outOfStockTag = !product.inStock ? '<div class="absolute top-3 right-3 bg-gray-500 text-white px-2 py-1 rounded-full text-xs font-semibold z-10">Out of Stock</div>' : '';
+            
+            const stockClass = product.inStock ? 'bg-primary hover:bg-primary-dark text-white' : 'bg-gray-300 text-gray-500 cursor-not-allowed';
+            const buttonText = product.inStock ? 'Learn More' : 'Out of Stock';
+            
+            card.innerHTML = `
+                <div class="relative overflow-hidden">
+                    <a href="product-details.html?id=${product.id}" class="block">
+                        <img src="${product.image}" 
+                             alt="${product.title}" 
+                             class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-300">
+                        ${newTag}
+                        ${outOfStockTag}
+                    </a>
+                    <div class="absolute top-3 right-3 flex flex-col space-y-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <button class="wishlist-btn bg-white/80 backdrop-blur-sm p-2 rounded-full hover:bg-white transition-colors shadow-lg" 
+                                data-product-id="${product.id}" 
+                                aria-label="Add to wishlist">
+                            <i class="${isInWishlist(product.id) ? 'fas' : 'far'} fa-heart text-${isInWishlist(product.id) ? 'red' : 'gray'}-500 hover:text-red-500 transition-colors"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs text-primary font-medium bg-primary/10 px-2 py-1 rounded-full">${product.category}</span>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-2 line-clamp-2 hover:text-primary transition-colors">
+                        <a href="product-details.html?id=${product.id}" class="block">${product.title}</a>
+                    </h3>
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center">
+                            <span class="text-lg font-bold text-primary">৳${product.price.toFixed(2)}</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart w-full py-2 px-4 rounded-lg font-semibold transition-all transform hover:scale-105 ${stockClass}"
+                            data-product-id="${product.id}"
+                            ${!product.inStock ? 'disabled' : ''}>
+                        <i class="fas fa-shopping-cart mr-2"></i>
+                        ${buttonText}
+                    </button>
+                </div>
+            `;
+            
+            // Add event listeners
+            const learnMoreBtn = card.querySelector('.add-to-cart');
+            if (product.inStock) {
+                learnMoreBtn.addEventListener('click', function() {
+                    window.location.href = `product-details.html?id=${product.id}`;
+                });
+            }
+            
+            const wishlistBtn = card.querySelector('.wishlist-btn');
+            wishlistBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                toggleWishlist(product.id);
+            });
+            
+            return card;
+        }
+        
+        // Add to cart function
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ 
+                    id: product.id, 
+                    title: product.title, 
+                    price: product.price, 
+                    image: product.image, 
+                    quantity: 1 
+                });
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+            
+            // Show toast notification
+            showToast('Item added to cart', 'success');
+        }
+        
+        // Wishlist functions
+        function isInWishlist(productId) {
+            return wishlist.some(item => item.id === productId);
+        }
+        
+        function toggleWishlist(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            const index = wishlist.findIndex(item => item.id === productId);
+            
+            if (index !== -1) {
+                // Remove from wishlist
+                wishlist.splice(index, 1);
+                showToast('Removed from wishlist', 'info');
+            } else {
+                // Add to wishlist
+                wishlist.push({ 
+                    id: product.id, 
+                    title: product.title, 
+                    price: product.price, 
+                    image: product.image
+                });
+                showToast('Added to wishlist', 'success');
+            }
+            
+            // Update wishlist icons
+            updateWishlistIcons();
+            
+            // Update wishlist sidebar
+            renderWishlistItems();
+            
+            // Save to localStorage
+            localStorage.setItem('wishlist', JSON.stringify(wishlist));
+            
+            // Show wishlist sidebar if adding item
+            if (index === -1) {
+                showWishlistSidebar();
+            }
+        }
+        
+        // Update all wishlist heart icons on page
+        function updateWishlistIcons() {
+            const wishlistBtns = document.querySelectorAll('.wishlist-btn');
+            wishlistBtns.forEach(btn => {
+                const productId = parseInt(btn.getAttribute('data-product-id'));
+                const icon = btn.querySelector('i');
+                if (isInWishlist(productId)) {
+                    icon.className = 'fas fa-heart text-red-500 hover:text-red-500 transition-colors';
+                } else {
+                    icon.className = 'far fa-heart text-gray-600 hover:text-red-500 transition-colors';
+                }
+            });
+        }
+        
+        // Wishlist sidebar functions
+        function initWishlistSidebar() {
+            const closeBtn = document.getElementById('close-wishlist');
+            const overlay = document.getElementById('wishlist-overlay');
+            
+            if (closeBtn) {
+                closeBtn.addEventListener('click', hideWishlistSidebar);
+            }
+            
+            if (overlay) {
+                overlay.addEventListener('click', hideWishlistSidebar);
+            }
+            
+            // Render wishlist items
+            renderWishlistItems();
+        }
+        
+        function showWishlistSidebar() {
+            const sidebar = document.getElementById('wishlist-sidebar');
+            const overlay = document.getElementById('wishlist-overlay');
+            
+            if (sidebar && overlay) {
+                sidebar.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            }
+        }
+        
+        function hideWishlistSidebar() {
+            const sidebar = document.getElementById('wishlist-sidebar');
+            const overlay = document.getElementById('wishlist-overlay');
+            
+            if (sidebar && overlay) {
+                sidebar.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+        
+        function renderWishlistItems() {
+            const wishlistContainer = document.getElementById('wishlist-items');
+            const emptyWishlist = document.getElementById('empty-wishlist');
+            
+            if (!wishlistContainer) return;
+            
+            // Clear existing items but keep the empty state message
+            const itemsToRemove = wishlistContainer.querySelectorAll('.wishlist-item');
+            itemsToRemove.forEach(item => item.remove());
+            
+            // Show or hide empty state
+            if (emptyWishlist) {
+                emptyWishlist.style.display = wishlist.length === 0 ? 'block' : 'none';
+            }
+            
+            // Add wishlist items
+            wishlist.forEach(item => {
+                const wishlistItem = document.createElement('div');
+                wishlistItem.className = 'wishlist-item flex items-center border-b border-gray-100 py-3 animate-fade-in';
+                
+                wishlistItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.title}" class="w-16 h-16 object-cover rounded">
+                    <div class="flex-1 px-3">
+                        <h4 class="text-sm font-semibold text-gray-800">${item.title}</h4>
+                        <p class="text-primary text-sm font-medium">৳${item.price.toFixed(2)}</p>
+                    </div>
+                    <div class="flex flex-col space-y-2">
+                        <button class="text-primary hover:text-primary-dark p-1 add-to-cart-from-wishlist" data-product-id="${item.id}">
+                            <i class="fas fa-shopping-cart"></i>
+                        </button>
+                        <button class="text-gray-400 hover:text-red-500 p-1 remove-from-wishlist" data-product-id="${item.id}">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                `;
+                
+                // Add event listeners
+                const addBtn = wishlistItem.querySelector('.add-to-cart-from-wishlist');
+                addBtn.addEventListener('click', function() {
+                    addToCart(item.id);
+                });
+                
+                const removeBtn = wishlistItem.querySelector('.remove-from-wishlist');
+                removeBtn.addEventListener('click', function() {
+                    toggleWishlist(item.id);
+                });
+                
+                // Insert after empty-wishlist
+                if (emptyWishlist) {
+                    wishlistContainer.insertBefore(wishlistItem, emptyWishlist.nextSibling);
+                } else {
+                    wishlistContainer.appendChild(wishlistItem);
+                }
+            });
+        }
+        
+        // Toast notifications
+        function initToast() {
+            // Nothing to initialize for the toast element
+        }
+        
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast-notification');
+            const toastMessage = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+            
+            if (!toast || !toastMessage || !toastIcon) return;
+            
+            // Set message and icon
+            toastMessage.textContent = message;
+            
+            if (type === 'success') {
+                toastIcon.innerHTML = '<i class="fas fa-check-circle"></i>';
+                toastIcon.className = 'mr-3 text-green-500';
+            } else if (type === 'error') {
+                toastIcon.innerHTML = '<i class="fas fa-exclamation-circle"></i>';
+                toastIcon.className = 'mr-3 text-red-500';
+            } else if (type === 'info') {
+                toastIcon.innerHTML = '<i class="fas fa-info-circle"></i>';
+                toastIcon.className = 'mr-3 text-blue-500';
+            }
+            
+            // Show toast
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            // Hide after 3 seconds
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+
+</html>

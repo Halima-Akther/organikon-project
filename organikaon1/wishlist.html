@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wishlist - Organikaon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#166534',
+                        accent: '#facc15',
+                        background: '#f0fdf4',
+                        card: '#ffffff',
+                        darkcard: '#1f2937'
+                    },
+                    fontSize: {
+                        base: '18px',
+                        xl: '24px',
+                        '2xl': '30px'
+                    }
+                }
+            }
+        }
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organikaon - Natural & Organic Products</title>
+    <link rel="icon" href="img/icon.png">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/pages/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    
+    <script>
+        // Function to filter products by concern category
+        function filterByCategory(concern) {
+            // Redirect to products page with concern parameter
+            window.location.href = `products.html?concern=${concern}`;
+        }
+    </script>
+    <!-- Font Awesome for heart icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-cIwR0LhVwQ3WwH3Q1lNQWZ2p+uH7yG4rj4j2o9x3mQyQ2o8x8l8jLwGZx2V0P3mJt7XKjA0X3zvN2q4+v2Q0Wg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#4CAF50',
+                        'primary-dark': '#ffffff',
+                        'accent': '#ffffff'
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.8s ease-in-out',
+                        'slide-up': 'slideUp 1s ease-out',
+                        'bounce-in': 'bounceIn 0.8s ease-out',
+                        'float': 'float 3s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(50px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        },
+                        bounceIn: {
+                            '0%': { transform: 'scale(0.3)', opacity: '0' },
+                            '50%': { transform: 'scale(1.05)' },
+                            '70%': { transform: 'scale(0.9)' },
+                            '100%': { transform: 'scale(1)', opacity: '1' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<header>
+    <div class="container">
+        <div class="logo">
+            <h1><a href="index.html">Organikaon</a></h1>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="products.html">Shop</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="reviews.html">Reviews</a></li>
+            </ul>
+        </nav>
+        <div class="nav-icons">
+            <a href="#" id="search-icon"><i class="fas fa-search"></i></a>
+            <a href="cart.html"><i class="fas fa-shopping-cart"></i><span id="cart-count">0</span></a>
+            <a href="login.html" id="user-icon"><i class="fas fa-user"></i></a>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </div>
+</header>
+<section
+    class="relative bg-background dark:bg-gray-900 py-12 flex flex-col md:flex-row items-center max-w-7xl mx-auto px-6 gap-8">
+    <div class="md:w-1/2 text-center md:text-left">
+        <h1 class="text-4xl font-bold text-primary mb-4">Experience Pure Natural Care</h1>
+        <p class="mb-6 text-lg text-gray-700 dark:text-gray-300">Discover the magic of Organikaon’s herbal skincare
+            products.</p>
+        <a href="products.html"
+            class="inline-block bg-primary text-white px-6 py-3 rounded shadow hover:bg-green-800 transition">Shop
+            Now</a>
+    </div>
+    <div class="md:w-1/2">
+        <img src="./img/my_photo.jpg" alt="Organikaon Natural Products"
+            class="rounded-lg shadow-lg object-cover max-h-96 mx-auto" />
+    </div>
+</section>
+
+<body class="bg-background dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans min-h-screen">
+
+
+
+    <main class="max-w-7xl mx-auto py-12 px-4">
+        <div id="wishlist-items" class="grid gap-8 md:grid-cols-2 lg:grid-cols-3"></div>
+    </main>
+
+    <footer class="bg-primary text-white text-center py-6">
+        <p>&copy; 2025 Organikaon. All rights reserved.</p>
+    </footer>
+
+    <!-- Wishlist logic -->
+    <script src="js/wishlist.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,278 @@
+/**
+ * Generate thumbnails for product gallery
+ * @param {Object} product - The product object
+ */
+function generateThumbnails(product) {
+    if (!productThumbnails) return;
+    
+    // Clear existing thumbnails
+    productThumbnails.innerHTML = '';
+    
+    // Generate unique thumbnail variations based on product image
+    if (product.image) {
+        const mainImage = product.image;
+        const cacheBuster = new Date().getTime();
+        
+        // Create main thumbnail
+        const mainThumb = document.createElement('img');
+        mainThumb.src = `${mainImage}?v=${cacheBuster}`;
+        mainThumb.alt = product.title;
+        mainThumb.className = 'w-20 h-20 rounded-lg object-cover cursor-pointer border-2 border-primary transition-all hover:scale-105';
+        mainThumb.addEventListener('click', () => {
+            mainProductImage.src = mainThumb.src;
+            highlightThumbnail(mainThumb);
+        });
+        productThumbnails.appendChild(mainThumb);
+        
+        // Create additional simulated thumbnails with variations of the main image
+        // This is to simulate a gallery when we only have one product image
+        const imgPath = product.image.split('.');
+        const imgExt = imgPath.pop();
+        const imgBase = imgPath.join('.');
+        
+        for (let i = 1; i <= 3; i++) {
+            const thumbEl = document.createElement('img');
+            // Use the same image but add a query parameter to make it look different
+            thumbEl.src = `${mainImage}?v=${cacheBuster}&thumb=${i}`;
+            thumbEl.alt = `${product.title} - View ${i + 1}`;
+            thumbEl.className = 'w-20 h-20 rounded-lg object-cover cursor-pointer border-2 border-gray-200 hover:border-primary transition-all hover:scale-105';
+            thumbEl.addEventListener('click', () => {
+                mainProductImage.src = thumbEl.src;
+                highlightThumbnail(thumbEl);
+            });
+            productThumbnails.appendChild(thumbEl);
+        }
+    } else {
+        // Fallback if no image
+        const placeholder = document.createElement('img');
+        placeholder.src = 'img/products/product-placeholder.jpg';
+        placeholder.alt = 'Product Image';
+        placeholder.className = 'w-20 h-20 rounded-lg object-cover cursor-pointer border-2 border-primary';
+        productThumbnails.appendChild(placeholder);
+    }
+    
+    console.log('Thumbnails generated');
+}
+
+/**
+ * Highlight the selected thumbnail
+ * @param {Element} selectedThumb - The thumbnail to highlight
+ */
+function highlightThumbnail(selectedThumb) {
+    // Remove highlight from all thumbnails
+    const allThumbs = productThumbnails.querySelectorAll('img');
+    allThumbs.forEach(thumb => {
+        thumb.className = 'w-20 h-20 rounded-lg object-cover cursor-pointer border-2 border-gray-200 hover:border-primary transition-all hover:scale-105';
+    });
+    
+    // Add highlight to selected thumbnail
+    selectedThumb.className = 'w-20 h-20 rounded-lg object-cover cursor-pointer border-2 border-primary transition-all hover:scale-105';
+}
+
+/**
+ * Load tab content for the current product
+ */
+function loadTabContent() {
+    if (!currentProduct) return;
+    
+    // Load description tab
+    if (fullDescription) {
+        fullDescription.innerHTML = '';
+        
+        // Add full description
+        const descParagraph = document.createElement('p');
+        descParagraph.className = 'text-gray-600 leading-relaxed mb-6';
+        descParagraph.textContent = currentProduct.fullDescription || currentProduct.description;
+        fullDescription.appendChild(descParagraph);
+        
+        // Add benefits if available
+        if (currentProduct.benefits && currentProduct.benefits.length > 0) {
+            const benefitsTitle = document.createElement('h4');
+            benefitsTitle.className = 'font-semibold text-gray-800 mb-3';
+            benefitsTitle.textContent = 'Key Benefits:';
+            fullDescription.appendChild(benefitsTitle);
+            
+            const benefitsList = document.createElement('ul');
+            benefitsList.className = 'space-y-2 text-gray-600';
+            
+            currentProduct.benefits.forEach(benefit => {
+                const item = document.createElement('li');
+                item.className = 'flex items-start';
+                item.innerHTML = `
+                    <i class="fas fa-check-circle text-primary mt-1 mr-2"></i>
+                    <span>${benefit}</span>
+                `;
+                benefitsList.appendChild(item);
+            });
+            
+            fullDescription.appendChild(benefitsList);
+        }
+    }
+    
+    // Load ingredients tab
+    if (ingredientsContent && currentProduct.ingredients) {
+        ingredientsContent.innerHTML = '';
+        
+        // Parse ingredients into an array (if it's a string)
+        let ingredientsList = [];
+        if (typeof currentProduct.ingredients === 'string') {
+            ingredientsList = currentProduct.ingredients.split(',').map(item => item.trim());
+        } else if (Array.isArray(currentProduct.ingredients)) {
+            ingredientsList = currentProduct.ingredients;
+        }
+        
+        // Create ingredient cards
+        const gridContainer = document.createElement('div');
+        gridContainer.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4';
+        
+        ingredientsList.forEach(ingredient => {
+            const card = document.createElement('div');
+            card.className = 'bg-white p-4 rounded-xl shadow-sm border border-gray-100';
+            card.innerHTML = `
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-gradient-to-br from-primary to-primary-dark rounded-full flex items-center justify-center mr-3">
+                        <i class="fas fa-leaf text-white"></i>
+                    </div>
+                    <h4 class="font-medium text-gray-800">${ingredient}</h4>
+                </div>
+            `;
+            gridContainer.appendChild(card);
+        });
+        
+        ingredientsContent.appendChild(gridContainer);
+    }
+    
+    // Load usage tab
+    if (usageContent && currentProduct.usage) {
+        usageContent.innerHTML = '';
+        
+        const usageTitle = document.createElement('h3');
+        usageTitle.className = 'font-semibold text-gray-800 mb-4';
+        usageTitle.textContent = 'How to Use:';
+        usageContent.appendChild(usageTitle);
+        
+        // Parse usage into steps
+        let usageSteps = [];
+        if (typeof currentProduct.usage === 'string') {
+            // Split by periods or line breaks to create steps
+            usageSteps = currentProduct.usage
+                .split(/\.\s+|\n/)
+                .filter(step => step.trim() !== '')
+                .map(step => step.trim());
+            
+            // Add period if missing
+            usageSteps = usageSteps.map(step => step.endsWith('.') ? step : `${step}.`);
+        } else if (Array.isArray(currentProduct.usage)) {
+            usageSteps = currentProduct.usage;
+        }
+        
+        // Create steps list
+        const stepsList = document.createElement('ol');
+        stepsList.className = 'space-y-6';
+        
+        usageSteps.forEach((step, index) => {
+            const item = document.createElement('li');
+            item.className = 'flex';
+            item.innerHTML = `
+                <div class="w-10 h-10 flex-shrink-0 bg-gradient-to-br from-primary to-primary-dark rounded-full flex items-center justify-center mr-4">
+                    <span class="text-white font-medium">${index + 1}</span>
+                </div>
+                <div>
+                    <p class="text-gray-600 leading-relaxed">${step}</p>
+                </div>
+            `;
+            stepsList.appendChild(item);
+        });
+        
+        usageContent.appendChild(stepsList);
+    }
+    
+    // Load reviews tab
+    loadReviewsTab(currentProduct.id);
+}
+
+/**
+ * Initialize tab navigation
+ */
+function initTabs() {
+    // Reset all tabs
+    tabButtons.forEach(button => {
+        button.classList.remove('active');
+    });
+    
+    tabContents.forEach(content => {
+        content.classList.add('hidden');
+    });
+    
+    // Add click event listeners to tab buttons
+    tabButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const target = button.getAttribute('data-tab');
+            
+            // Hide all tab contents and show the selected one
+            tabContents.forEach(content => {
+                if (content.id === target) {
+                    content.classList.remove('hidden');
+                } else {
+                    content.classList.add('hidden');
+                }
+            });
+            
+            // Deactivate all tab buttons and activate the clicked one
+            tabButtons.forEach(btn => {
+                if (btn === button) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        });
+    });
+    
+    console.log('Tabs initialized');
+}
+
+/**
+ * Initialize dummy ratings and reviews for the product
+ * @param {number} productId - The product ID
+ */
+function initializeRatings(productId) {
+    // Generate deterministic but different ratings based on product ID
+    const seed = parseInt(productId) || 1;
+    const rating = ((seed * 17) % 5) + ((seed * 13) % 10) / 10;
+    const ratingRounded = Math.min(5, Math.max(3.5, rating)); // Keep between 3.5-5
+    const totalReviews = ((seed * 23) % 150) + 10; // Between 10-160 reviews
+    
+    console.log(`Setting rating ${ratingRounded} with ${totalReviews} reviews for product ID ${productId}`);
+    
+    // Update rating display
+    if (productRating) {
+        productRating.innerHTML = '';
+        
+        // Create star rating based on the calculated value
+        for (let i = 1; i <= 5; i++) {
+            const star = document.createElement('i');
+            if (i <= Math.floor(ratingRounded)) {
+                // Full star
+                star.className = 'fas fa-star';
+            } else if (i - 0.5 <= ratingRounded) {
+                // Half star
+                star.className = 'fas fa-star-half-alt';
+            } else {
+                // Empty star
+                star.className = 'far fa-star';
+            }
+            productRating.appendChild(star);
+        }
+    }
+    
+    // Update review count
+    if (ratingCount) {
+        ratingCount.textContent = `(${totalReviews} reviews)`;
+    }
+    
+    // Also update the reviews count in the reviews tab
+    if (reviewCount) {
+        reviewCount.textContent = totalReviews;
+    }
+}
